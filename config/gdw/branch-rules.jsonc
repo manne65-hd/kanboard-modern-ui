@@ -1,7 +1,7 @@
 {
     "rulesetMetadata": {
         "name": "Kanboard Modern-UI",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "date": "2026-12-28",
         "author": "Manfred (Manne) Hoffmann"
     },
@@ -40,7 +40,8 @@
         {
             "prefix": "docs/",
             "label": "Maintain documentation",
-            "description": "Create or revise documentation, concepts or guides."
+            "description": "Create or revise documentation, concepts or guides.",
+            "mustPickModule": false
         },
         {
             "prefix": "test/",
