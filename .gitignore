@@ -1,0 +1,9 @@
+# OS-specific metadata files
+.DS_Store
+Thumbs.db
+
+# Local branch guides for the GDW extension
+/.ai-local/
+
+# Generated Dart API documentation
+/doc/api/

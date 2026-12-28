@@ -1,0 +1,120 @@
+{
+    "rulesetMetadata": {
+        "name": "Kanboard Modern-UI",
+        "version": "0.1.1",
+        "date": "2026-12-28",
+        "author": "Manfred (Manne) Hoffmann"
+    },
+    "createBranchDirectory": true,
+    "branchPrefixes": [
+        {
+            "prefix": "feature/",
+            "label": "Develop a feature",
+            "description": "Add a new feature or intentionally extend existing functional behavior."
+        },
+        {
+            "prefix": "fix/",
+            "label": "Fix a bug",
+            "description": "Fix a bug as part of the regular development workflow."
+        },
+        {
+            "prefix": "hotfix/",
+            "label": "Fix a critical production issue",
+            "description": "Fix a time-critical issue in production."
+        },
+        {
+            "prefix": "refactor/",
+            "label": "Refactor code",
+            "description": "Restructure existing code while preserving its intended behavior."
+        },
+        {
+            "prefix": "chore/",
+            "label": "Maintain the project",
+            "description": "Perform general maintenance, such as updating configuration, development tools or AI assistance instructions."
+        },
+        {
+            "prefix": "bump/",
+            "label": "Update dependencies",
+            "description": "Update one or more dependencies to newer versions, such as Dart or Flutter packages."
+        },
+        {
+            "prefix": "docs/",
+            "label": "Maintain documentation",
+            "description": "Create or revise documentation, concepts or guides."
+        },
+        {
+            "prefix": "test/",
+            "label": "Maintain tests",
+            "description": "Add or revise automated tests."
+        },
+        {
+            "prefix": "ci/",
+            "label": "Maintain CI/CD workflows",
+            "description": "Update CI or deployment workflows and their associated build scripts."
+        },
+        {
+            "prefix": "scaffold/",
+            "label": "Establish project foundations",
+            "description": "Establish the technical foundation of the project or a new project area.",
+            "mustPickModule": false,
+            "includeGeneralQuestions": false
+        },
+        {
+            "prefix": "release/",
+            "label": "Prepare a release",
+            "description": "Prepare a release, including version numbers and release notes where applicable."
+        }
+    ],
+    "generalQuestions": [
+        {
+            "id": "aiAssistance",
+            "prompt": "Will this task be implemented with AI assistance?",
+            "options": [
+                {
+                    "id": "yes",
+                    "label": "Yes",
+                    "aiInstructions": [
+                        "Follow AGENTS.md, the project's strategy documents in .Strategy/ and the applicable AI assistance instructions.",
+                        "Clarify unresolved requirements before implementation.",
+                        "Create appropriate automated implementation tests.",
+                        "Respect the independent specification testing workflow and its change-control rules."
+                    ]
+                },
+                {
+                    "id": "no",
+                    "label": "No"
+                }
+            ]
+        }
+    ],
+    "branchPrefixQuestions": [
+        {
+            "id": "initialScaffolding",
+            "prefixes": [
+                "scaffold/"
+            ],
+            "prompt": "Is this branch part of the initial project scaffolding?",
+            "options": [
+                {
+                    "id": "yes",
+                    "label": "Yes",
+                    "aiInstructions": [
+                        "Follow the repository-wide development workflow defined in AGENTS.md.",
+                        "Use the version-controlled strategy documents in .Strategy/ as the binding architectural foundation.",
+                        "Use the shared initial scaffolding starter kit referenced by the active Branch Guide. If the kit is not yet available and the current branch is not intended to establish it, ask the developer for clarification before implementing.",
+                        "Read the relevant documents and inspect the current implementation state before starting implementation.",
+                        "Clarify unresolved requirements before implementation.",
+                        "Implement only the foundation required by the current scaffold step.",
+                        "Respect the M0 acceptance criteria and the explicitly defined initial scaffolding exceptions.",
+                        "Create appropriate automated implementation tests and respect the independent specification testing workflow."
+                    ]
+                },
+                {
+                    "id": "no",
+                    "label": "No"
+                }
+            ]
+        }
+    ],
+    "moduleQuestions": []
+}
