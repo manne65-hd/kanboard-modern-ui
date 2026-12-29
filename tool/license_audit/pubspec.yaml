@@ -1,4 +1,4 @@
-name: kanboard_license_audit
+name: kb_mui_license_audit
 publish_to: none
 environment:
   sdk: ^3.14.4

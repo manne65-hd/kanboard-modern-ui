@@ -1,4 +1,4 @@
-name: Quality
+name: KB-MUI – CI
 
 on:
   push:
@@ -13,8 +13,8 @@ concurrency:
 
 jobs:
   quality:
-    # Keep this name stable. The main branch ruleset references it.
-    name: Kanboard quality
+    # Keep this name stable. The main branch ruleset can require this check.
+    name: KB-MUI – Code Quality
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -106,7 +106,7 @@ jobs:
       - name: Save coverage report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: line-coverage
+          name: kb-mui-line-coverage
           path: coverage/lcov.info
           if-no-files-found: error
           retention-days: 7

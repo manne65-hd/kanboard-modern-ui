@@ -1,6 +1,6 @@
 # Quality gates implementation report
 
-Work in progress on `scaffold/establish-quality-gates`, based on `131e863`. Local checks and license audit implemented. Successful remote verification and final acceptance remain pending. No scope deviations.
+Work in progress on `scaffold/establish-quality-gates`, based on `131e863`. Local checks and license audit implemented. Remote verification of the renamed workflow and final acceptance remain pending. No scope deviations.
 
 ## Local verification
 
@@ -47,7 +47,7 @@ The maintainer approved the three checks and mandatory review of every native ch
 
 ## GitHub Actions
 
-Configured `.github/workflows/quality.yml` for pushes and pull requests with the stable job name `Kanboard quality`. The job uses Ubuntu 24.04, Java 25, Android API 36, Build Tools 36.0.0, NDK 28.2.13676358 and the SHA-256-pinned Flutter 3.50.4 Linux archive. Checkout and coverage upload are pinned to full revisions. The job invokes the same local script with read-only repository permissions. Only the successful LCOV result is uploaded for seven days.
+Configured `.github/workflows/quality.yml` for pushes and pull requests with the stable job name `KB-MUI – Code Quality`. The job uses Ubuntu 24.04, Java 25, Android API 36, Build Tools 36.0.0, NDK 28.2.13676358 and the SHA-256-pinned Flutter 3.50.4 Linux archive. Checkout and coverage upload are pinned to full revisions. The job invokes the same local script with read-only repository permissions. Only the successful LCOV result is uploaded for seven days.
 
 Local verification passed actionlint 1.7.12. A temporary copy of tracked and pending files without ignored build state passed the complete script under CI and GITHUB_ACTIONS on macOS with existing SDK and dependency caches. The debug build regenerated the wrapper. All 193 Gradle coordinates and 80 APK entries matched. Java 25 emitted a non-fatal native-access warning from Gradle. This run did not execute the Ubuntu setup or GitHub artifact upload.
 
@@ -65,8 +65,12 @@ The follow-up passed actionlint, git diff --check and the complete local quality
 
 [Push run on 4eb235d](https://github.com/manne65-hd/kanboard-modern-ui/actions/runs/52521682665/job/162492425383) failed after 8m13s with no space left while copying the debug APK. The snapshot check, coverage upload and cache saves did not run. The job did not measure which files exhausted the disk.
 
-Before checkout, the hosted Linux job now removes unused .NET and Haskell installations from fixed locations. It prints installation sizes and available space for the workspace and temporary storage before and after cleanup, before the quality script and even if the script fails. Cache and quality steps are unchanged. Local validation covered actionlint, Bash syntax and a mocked cleanup with a directory, a missing path and a symlink. Actual disk savings and cache saves require a hosted run. No strategy changes.
+Before checkout, the hosted Linux job now removes unused .NET and Haskell installations from fixed locations. It prints installation sizes and available space for the workspace and temporary storage before and after cleanup, before the quality script and even if the script fails. Cache and quality steps are unchanged. Local validation covered actionlint, Bash syntax and a mocked cleanup with a directory, a missing path and a symlink. The [first successful attempt](https://github.com/manne65-hd/kanboard-modern-ui/actions/runs/52523942577/job/162500110355) freed about 10 GiB, verified all 80 APK entries, uploaded coverage and saved three caches in a 9m05s job. The [repeat attempt](https://github.com/manne65-hd/kanboard-modern-ui/actions/runs/52523942577/job/162506344751) restored all three caches and passed in 7m45s. Both used commit c0b4b23 before the naming changes.
+
+## CI naming
+
+The maintainer approved `KB-MUI – CI`, `KB-MUI – Code Quality`, `kb-mui-line-coverage` and `kb_mui_license_audit` to distinguish the app from upstream Kanboard. CONTRIBUTING.md documents the convention. The application package, classes and individual steps are unchanged. No strategy changes were needed for these follow-ups. Local verification passed actionlint, seven Python implementation tests and the full license audit (79 tool packages, 27 app packages, 193 Gradle coordinates and 80 APK entries).
 
 ## Remaining work
 
-After push authorization, verify cold and warm cache runs, coverage upload and PR checks, review platform-specific results and record remote evidence. CONTRIBUTING.md describes how the maintainer can require Kanboard quality in main-requires-pr. Repository settings have not been verified. Keep manual review of uninspected material, release variants, notice access and distribution obligations. No Play uploads or GitHub settings changed.
+After push authorization, verify the renamed check and coverage artifact on GitHub and confirm the PR checks. CONTRIBUTING.md describes how the maintainer can require KB-MUI – Code Quality in main-requires-pr. Repository settings have not been verified. Keep manual review of uninspected material, release variants, notice access and distribution obligations. No Play uploads or GitHub settings changed.

@@ -57,15 +57,19 @@ The script exits at the first failed step. It resolves packages with `flutter pu
 
 ### GitHub Actions and required checks
 
-The [Quality workflow](.github/workflows/quality.yml) runs `./tool/check_quality.sh` on pushes and when pull requests are opened, reopened or updated. A push to a branch with an open PR can trigger both checks. The push checks the branch tip and the PR checks the proposed merge. Newer runs supersede older runs for the same event and ref. There are no path filters.
+Use `KB-MUI` as the technical abbreviation for Kanboard Modern-UI in CI. Prefix workflow and job display names with `KB-MUI – ` (en dash with spaces), followed by the purpose. Keep job names unique and stable because rulesets identify checks by name. Give individual steps descriptive names without the prefix.
+
+Use lowercase hyphenated names for artifacts such as `kb-mui-line-coverage` and lowercase underscores for internal Dart tools such as `kb_mui_license_audit`. The app package remains `kanboard_modern_ui`.
+
+The [KB-MUI – CI workflow](.github/workflows/quality.yml) runs `./tool/check_quality.sh` on pushes and when pull requests are opened, reopened or updated. A push to a branch with an open PR can trigger both checks. The push checks the branch tip and the PR checks the proposed merge. Newer runs supersede older runs for the same event and ref. There are no path filters.
 
 The Ubuntu 24.04 job selects Java 25 and provisions Android API 36, Build Tools 36.0.0 and NDK 28.2.13676358. The Flutter Linux archive is checked against its SHA-256 before extraction. When updating Flutter, review the [official Linux release manifest](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json), the workflow pin, and both dependency and APK baselines together. Do not accept platform-specific differences without review.
 
 The workflow caches the compressed Flutter archive by SHA-256, hosted Pub downloads by Flutter version and both lockfiles, and Gradle wrapper and module downloads by toolchain and dependency inputs. The archive checksum is verified on every run. A cache miss triggers downloads. Build outputs, test results and license decisions are never restored from cache. All checks still run.
 
-The job has read-only repository access. It uses no deployment credentials and uploads only the LCOV report as `line-coverage` for seven days after a successful run. If a check fails, inspect the first failing step and reproduce it with the local script.
+The job has read-only repository access. It uses no deployment credentials and uploads only the LCOV report as `kb-mui-line-coverage` for seven days after a successful run. If a check fails, inspect the first failing step and reproduce it with the local script.
 
-After a successful GitHub run, the maintainer can edit the active branch ruleset targeting `main` under **Settings → Rules → Rulesets → main-requires-pr**. Keep the pull request requirement, enable **Require status checks to pass** and select **Kanboard quality** from GitHub Actions. Keep this job name unique across workflows. Verify that a PR shows the check as required. See [GitHub's ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging).
+After a successful GitHub run, the maintainer can edit the active branch ruleset targeting `main` under **Settings → Rules → Rulesets → main-requires-pr**. Keep the pull request requirement, enable **Require status checks to pass** and select **KB-MUI – Code Quality** from GitHub Actions. Keep this job name unique across workflows. Verify that a PR shows the check as required. See [GitHub's ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging).
 
 ### Reviewing licenses
 
