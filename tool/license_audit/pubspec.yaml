@@ -1,0 +1,6 @@
+name: kb_mui_license_audit
+publish_to: none
+environment:
+  sdk: ^3.14.4
+dependencies:
+  very_good_cli: 1.8.0

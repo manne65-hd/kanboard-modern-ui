@@ -1,6 +1,12 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  # Flutter manages these build outputs and native platform files.
   exclude:
     - build/**
     - android/**
+
+linter:
+  rules:
+    slash_for_doc_comments: true
+    public_member_api_docs: true

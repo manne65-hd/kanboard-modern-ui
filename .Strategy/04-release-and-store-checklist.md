@@ -72,7 +72,7 @@ The exact setup commands belong to the implementation/setup workflow, not this s
 | Full manual acceptance of the milestone | Not required | Required |
 | Dedicated upload-key release signing | Not required | Required |
 
-Use the Xiaomi Redmi A5 as the initial physical Android test device. Regular release acceptance must include supported languages, themes, orientations and relevant security and regression scenarios. Include license notices in the app (e.g. Flutter's `showLicensePage`). Dependency policy and tooling are specified in document 00; the exact automated license checker and its supported arguments remain to be verified.
+Use the Xiaomi Redmi A5 as the initial physical Android test device. Regular release acceptance must include supported languages, themes, orientations and relevant security and regression scenarios. Include license notices in the app (e.g. Flutter's `showLicensePage`). Follow [Strategy 00 §6.3](00-architecture-and-code-conventions.md#63-automated-license-verification-workflow) for the three license checks and verify the actual distribution candidate.
 
 Typical local verification commands:
 
