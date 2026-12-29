@@ -61,7 +61,9 @@ Use `KB-MUI` as the technical abbreviation for Kanboard Modern-UI in CI. Prefix 
 
 Use lowercase hyphenated names for artifacts such as `kb-mui-line-coverage` and lowercase underscores for internal Dart tools such as `kb_mui_license_audit`. The app package remains `kanboard_modern_ui`.
 
-The [KB-MUI – CI workflow](.github/workflows/quality.yml) runs `./tool/check_quality.sh` on pushes and when pull requests are opened, reopened or updated. A push to a branch with an open PR can trigger both checks. The push checks the branch tip and the PR checks the proposed merge. Newer runs supersede older runs for the same event and ref. There are no path filters.
+The [KB-MUI – CI workflow](.github/workflows/quality.yml) runs `./tool/check_quality.sh` on the proposed merge when a pull request targeting `main` is opened, reopened or synchronized with new commits. A push to an open PR's source branch triggers a single PR run. A newer run cancels an older run for the same PR. There are no path filters.
+
+Standalone pushes, merges into `main` and pull requests targeting other branches do not trigger this workflow. Run `./tool/check_quality.sh` locally for feedback before opening a PR. If you change an existing PR's target to `main`, reopen it or push a new commit to trigger the check.
 
 The Ubuntu 24.04 job selects Java 25 and provisions Android API 36, Build Tools 36.0.0 and NDK 28.2.13676358. The Flutter Linux archive is checked against its SHA-256 before extraction. When updating Flutter, review the [official Linux release manifest](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json), the workflow pin, and both dependency and APK baselines together. Do not accept platform-specific differences without review.
 
@@ -69,7 +71,7 @@ The workflow caches the compressed Flutter archive by SHA-256, hosted Pub downlo
 
 The job has read-only repository access. It uses no deployment credentials and uploads only the LCOV report as `kb-mui-line-coverage` for seven days after a successful run. If a check fails, inspect the first failing step and reproduce it with the local script.
 
-After a successful GitHub run, the maintainer can edit the active branch ruleset targeting `main` under **Settings → Rules → Rulesets → main-requires-pr**. Keep the pull request requirement, enable **Require status checks to pass** and select **KB-MUI – Code Quality** from GitHub Actions. Keep this job name unique across workflows. Verify that a PR shows the check as required. See [GitHub's ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging).
+The `main-requires-pr` ruleset requires a pull request and the **KB-MUI – Code Quality** check from GitHub Actions. Keep this job name unique across workflows. After changing CI triggers, verify that GitHub marks the PR check as required and that no separate push run starts. See [GitHub's ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging).
 
 ### Reviewing licenses
 
