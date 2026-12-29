@@ -1,0 +1,148 @@
+{
+  "checker": "1.8.0",
+  "flutter": "3.50.4",
+  "engine": "9cd60c2018612c4602571f959abc20236181c996",
+  "sdkPackages": [
+    "flutter",
+    "flutter_localizations",
+    "flutter_test",
+    "sky_engine"
+  ],
+  "allowed": [
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Apache-2.0",
+    "ISC",
+    "Zlib",
+    "CC0-1.0",
+    "Unlicense"
+  ],
+  "noticeAssets": [
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/unicode-icu.txt",
+    "licenses/libjpeg-turbo.txt"
+  ],
+  "nativeApprovals": {
+    "com.googlecode.juniversalchardet:juniversalchardet:1.0.3": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Unmodified character detection for the data binding compiler only. No redistribution.",
+      "license": "MPL-1.1",
+      "scope": "B"
+    },
+    "com.sun.istack:istack-commons-runtime:3.0.8": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "Eclipse Distribution License - v 1.0",
+      "scope": "B"
+    },
+    "com.sun.xml.fastinfoset:FastInfoset:1.2.16": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "Apache License, Version 2.0, Eclipse Distribution License - v 1.0",
+      "scope": "B"
+    },
+    "jakarta.activation:jakarta.activation-api:1.2.1": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "EDL 1.0",
+      "scope": "B"
+    },
+    "jakarta.xml.bind:jakarta.xml.bind-api:2.3.2": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "Eclipse Distribution License - v 1.0",
+      "scope": "B"
+    },
+    "net.java.dev.jna:jna-platform:5.6.0": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Select Apache-2.0 under the JNA dual license.",
+      "license": "Apache-2.0",
+      "scope": "B"
+    },
+    "net.java.dev.jna:jna:5.6.0": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Select Apache-2.0 under the JNA dual license.",
+      "license": "Apache-2.0",
+      "scope": "B"
+    },
+    "net.sf.kxml:kxml2:2.3.0": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "BSD style, Public Domain",
+      "scope": "B"
+    },
+    "org.bouncycastle:bcpkix-jdk18on:1.79": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "Bouncy Castle Licence",
+      "scope": "B"
+    },
+    "org.bouncycastle:bcprov-jdk18on:1.79": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "Bouncy Castle Licence",
+      "scope": "B"
+    },
+    "org.bouncycastle:bcutil-jdk18on:1.79": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "Bouncy Castle Licence",
+      "scope": "B"
+    },
+    "org.glassfish.jaxb:jaxb-runtime:2.3.2": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "Eclipse Distribution License - v 1.0",
+      "scope": "B"
+    },
+    "org.glassfish.jaxb:txw2:2.3.2": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "Eclipse Distribution License - v 1.0",
+      "scope": "B"
+    },
+    "org.jdom:jdom2:2.0.6": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "Similar to Apache License but with the acknowledgment clause removed",
+      "scope": "B"
+    },
+    "org.jvnet.staxex:stax-ex:1.8.1": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-29",
+      "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
+      "license": "Eclipse Distribution License - v 1.0",
+      "scope": "B"
+    }
+  }
+}

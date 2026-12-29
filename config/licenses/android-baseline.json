@@ -1,0 +1,777 @@
+{
+  "review": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md",
+  "components": {
+    "androidx.activity:activity:1.8.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.annotation:annotation-experimental:1.4.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.annotation:annotation-jvm:1.8.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.annotation:annotation:1.8.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.arch.core:core-common:2.2.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.arch.core:core-runtime:2.2.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.collection:collection:1.1.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.concurrent:concurrent-futures:1.1.0": {
+      "scope": "R",
+      "license": "Apache-2.0"
+    },
+    "androidx.core:core-ktx:1.13.1": {
+      "scope": "R",
+      "license": "Apache-2.0"
+    },
+    "androidx.core:core-ktx:1.2.0": {
+      "scope": "C",
+      "license": "Apache-2.0"
+    },
+    "androidx.core:core:1.13.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.customview:customview:1.0.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.databinding:databinding-common:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "androidx.databinding:databinding-compiler-common:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "androidx.exifinterface:exifinterface:1.4.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.fragment:fragment:1.7.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.interpolator:interpolator:1.0.0": {
+      "scope": "R",
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-common-java8:2.7.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-common:2.7.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-livedata-core:2.7.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-livedata:2.7.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-process:2.7.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-runtime:2.7.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.lifecycle:lifecycle-viewmodel:2.7.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.loader:loader:1.0.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.profileinstaller:profileinstaller:1.3.1": {
+      "scope": "R",
+      "license": "Apache-2.0"
+    },
+    "androidx.savedstate:savedstate:1.2.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.startup:startup-runtime:1.1.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.tracing:tracing:1.2.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.versionedparcelable:versionedparcelable:1.1.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.viewpager:viewpager:1.0.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.window.extensions.core:core:1.0.0": {
+      "scope": "R",
+      "license": "Apache-2.0"
+    },
+    "androidx.window:window-java:1.2.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "androidx.window:window:1.2.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "com.android.application:com.android.application.gradle.plugin:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.databinding:baseLibrary:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.analytics-library:crash:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.analytics-library:protos:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.analytics-library:shared:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.analytics-library:tracker:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:aapt2-proto:9.3.1-15703166": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:aaptcompiler:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:apksig:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:apkzlib:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:builder-model:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:builder-test-api:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:builder:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:bundletool:1.18.3": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:gradle-api:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:gradle-common-api:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:gradle-settings-api:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:gradle:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.build:manifest-merger:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.ddms:ddmlib:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.layoutlib:layoutlib-api:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.lint:lint-model:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.lint:lint-typedef-remover:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools.utp:gradle-work-action-api:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools:annotations:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools:common:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools:dvlib:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools:repository:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools:sdk-common:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android.tools:sdklib:32.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android:signflinger:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.android:zipflinger:9.3.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.getkeepsafe.relinker:relinker:1.4.5": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "com.google.auto.value:auto-value-annotations:1.6.2": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.code.findbugs:jsr305:3.0.2": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.code.gson:gson:2.11.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.crypto.tink:tink:1.7.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.dagger:dagger:2.28.3": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.errorprone:error_prone_annotations:2.27.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.errorprone:error_prone_annotations:2.36.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.flatbuffers:flatbuffers-java:1.12.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.guava:failureaccess:1.0.2": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.guava:guava:33.4.0-jre": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.guava:listenablefuture:1.0": {
+      "scope": "R",
+      "license": "Apache-2.0"
+    },
+    "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.j2objc:j2objc-annotations:3.0.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.jimfs:jimfs:1.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.google.protobuf:protobuf-java-util:3.25.5": {
+      "scope": "B",
+      "license": "BSD-3-Clause"
+    },
+    "com.google.protobuf:protobuf-java:3.25.5": {
+      "scope": "B",
+      "license": "BSD-3-Clause"
+    },
+    "com.googlecode.juniversalchardet:juniversalchardet:1.0.3": {
+      "scope": "B",
+      "license": "MPL-1.1"
+    },
+    "com.squareup:javapoet:1.13.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.squareup:javawriter:2.5.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "com.sun.istack:istack-commons-runtime:3.0.8": {
+      "scope": "B",
+      "license": "Eclipse Distribution License - v 1.0"
+    },
+    "com.sun.xml.fastinfoset:FastInfoset:1.2.16": {
+      "scope": "B",
+      "license": "Apache License, Version 2.0, Eclipse Distribution License - v 1.0"
+    },
+    "commons-codec:commons-codec:1.17.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "commons-io:commons-io:2.16.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "commons-logging:commons-logging:1.2": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "dev.flutter.plugin:gradle:1.0.0": {
+      "scope": "B",
+      "license": "BSD-3-Clause"
+    },
+    "io.flutter:arm64_v8a_debug:1.0.0-9cd60c2018612c4602571f959abc20236181c996": {
+      "scope": "CR",
+      "license": "Flutter SDK and engine notices"
+    },
+    "io.flutter:armeabi_v7a_debug:1.0.0-9cd60c2018612c4602571f959abc20236181c996": {
+      "scope": "CR",
+      "license": "Flutter SDK and engine notices"
+    },
+    "io.flutter:flutter_embedding_debug:1.0.0-9cd60c2018612c4602571f959abc20236181c996": {
+      "scope": "CR",
+      "license": "Flutter SDK and engine notices"
+    },
+    "io.flutter:x86_64_debug:1.0.0-9cd60c2018612c4602571f959abc20236181c996": {
+      "scope": "CR",
+      "license": "Flutter SDK and engine notices"
+    },
+    "jakarta.activation:jakarta.activation-api:1.2.1": {
+      "scope": "B",
+      "license": "EDL 1.0"
+    },
+    "jakarta.xml.bind:jakarta.xml.bind-api:2.3.2": {
+      "scope": "B",
+      "license": "Eclipse Distribution License - v 1.0"
+    },
+    "javax.inject:javax.inject:1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "net.java.dev.jna:jna-platform:5.6.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "net.java.dev.jna:jna:5.6.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "net.sf.jopt-simple:jopt-simple:4.9": {
+      "scope": "B",
+      "license": "MIT"
+    },
+    "net.sf.kxml:kxml2:2.3.0": {
+      "scope": "B",
+      "license": "BSD style, Public Domain"
+    },
+    "org.apache.commons:commons-compress:1.27.1": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.apache.commons:commons-lang3:3.16.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.apache.httpcomponents:httpclient:4.5.14": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.apache.httpcomponents:httpcore:4.4.16": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.apache.httpcomponents:httpmime:4.5.6": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.bitbucket.b_c:jose4j:0.9.5": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.bouncycastle:bcpkix-jdk18on:1.79": {
+      "scope": "B",
+      "license": "Bouncy Castle Licence"
+    },
+    "org.bouncycastle:bcprov-jdk18on:1.79": {
+      "scope": "B",
+      "license": "Bouncy Castle Licence"
+    },
+    "org.bouncycastle:bcutil-jdk18on:1.79": {
+      "scope": "B",
+      "license": "Bouncy Castle Licence"
+    },
+    "org.checkerframework:checker-qual:3.43.0": {
+      "scope": "B",
+      "license": "MIT"
+    },
+    "org.glassfish.jaxb:jaxb-runtime:2.3.2": {
+      "scope": "B",
+      "license": "Eclipse Distribution License - v 1.0"
+    },
+    "org.glassfish.jaxb:txw2:2.3.2": {
+      "scope": "B",
+      "license": "Eclipse Distribution License - v 1.0"
+    },
+    "org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.5.7": {
+      "scope": "B",
+      "license": "metadata-only"
+    },
+    "org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.5.7": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jdom:jdom2:2.0.6": {
+      "scope": "B",
+      "license": "Similar to Apache License but with the acknowledgment clause removed"
+    },
+    "org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.20": {
+      "scope": "B",
+      "license": "metadata-only"
+    },
+    "org.jetbrains.kotlin:abi-tools-api:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-assignment:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-build-statistics:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-build-statistics:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-build-tools-api:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-build-tools-api:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-compiler-runner:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-compiler-runner:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-daemon-client:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-daemon-client:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-native-utils:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-native-utils:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-reflect:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-sam-with-receiver:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-stdlib-common:2.4.20": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.20": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.10": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.20": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-stdlib:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-stdlib:2.4.20": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-tooling-core:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-tooling-core:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-util-io:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-util-io:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-util-klib-metadata:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-util-klib-metadata:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-util-klib:2.3.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlin:kotlin-util-klib:2.4.20": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.7.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.7.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.11.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.11.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.11.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains:annotations:13.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    },
+    "org.jetbrains:annotations:23.0.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "org.jspecify:jspecify:1.0.0": {
+      "scope": "CR",
+      "license": "Apache-2.0"
+    },
+    "org.jvnet.staxex:stax-ex:1.8.1": {
+      "scope": "B",
+      "license": "Eclipse Distribution License - v 1.0"
+    },
+    "org.ow2.asm:asm-analysis:9.9": {
+      "scope": "B",
+      "license": "BSD-3-Clause"
+    },
+    "org.ow2.asm:asm-commons:9.9": {
+      "scope": "B",
+      "license": "BSD-3-Clause"
+    },
+    "org.ow2.asm:asm-tree:9.9": {
+      "scope": "B",
+      "license": "BSD-3-Clause"
+    },
+    "org.ow2.asm:asm-util:9.9": {
+      "scope": "B",
+      "license": "BSD-3-Clause"
+    },
+    "org.ow2.asm:asm:9.9": {
+      "scope": "B",
+      "license": "BSD-3-Clause"
+    },
+    "org.slf4j:slf4j-api:1.7.30": {
+      "scope": "B",
+      "license": "MIT"
+    },
+    "org.tensorflow:tensorflow-lite-metadata:0.2.0": {
+      "scope": "B",
+      "license": "Apache-2.0"
+    }
+  }
+}

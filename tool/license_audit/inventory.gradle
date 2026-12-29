@@ -1,0 +1,42 @@
+// Loaded only by the license audit, including Flutter's included Gradle build.
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+
+def inventory = { scope, configuration ->
+    def graph = configuration.incoming.resolutionResult
+    graph.allDependencies.each { edge ->
+        if (edge instanceof UnresolvedDependencyResult) {
+            throw new GradleException("Incomplete license inventory: ${edge.requested}", edge.failure)
+        }
+    }
+    configuration.allDependencies.withType(FileCollectionDependency).each { files ->
+        if (!files.files.empty) {
+            throw new GradleException("Unreviewed local dependency: ${files.files.files*.name}")
+        }
+    }
+    graph.allComponents.each { node ->
+        if (node.id != graph.root.id) {
+            def id = node.moduleVersion
+            if (!id || id.version == 'unspecified') {
+                throw new GradleException("Unversioned component: ${node.id}")
+            }
+            println("KB_LICENSE ${scope} ${id}")
+        }
+    }
+}
+
+settingsEvaluated { settings ->
+    inventory('B', settings.buildscript.configurations.classpath)
+}
+projectsEvaluated { build ->
+    build.rootProject.allprojects.each { project ->
+        inventory('B', project.buildscript.configurations.classpath)
+        if (project.path == ':app') {
+            project.tasks.register('licenseInventory') {
+                doLast {
+                    inventory('C', project.configurations.getByName('debugCompileClasspath'))
+                    inventory('R', project.configurations.getByName('debugRuntimeClasspath'))
+                }
+            }
+        }
+    }
+}

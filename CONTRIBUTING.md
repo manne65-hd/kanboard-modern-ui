@@ -28,9 +28,9 @@ Android is the initial target. A typical setup requires:
 - A non-production Kanboard instance for real API testing, served over HTTPS with a certificate trusted by the test device.
 - Docker if working on the reproducible Kanboard integration-test environment.
 
-Follow the [official Flutter installation documentation](https://docs.flutter.dev/get-started/install) and the repository's actual SDK constraints and CI configuration. Exact pinned toolchain versions will be established during the scaffold; no unverified version numbers are prescribed here.
+Follow the [official Flutter installation documentation](https://docs.flutter.dev/get-started/install) and the repository's actual SDK constraints and CI configuration. The local checks were verified with Flutter 3.50.4 stable (fd84ba6db8) and its bundled Dart 3.14.4. Use this pair to reproduce the results. Check both versions before investigating differences.
 
-After the Flutter scaffold and repository are available, clone your fork or the project repository, enter its root and run:
+Clone your fork or the project repository, enter its root and run:
 
 ```bash
 flutter doctor
@@ -39,15 +39,47 @@ flutter devices
 flutter run
 ```
 
-For local verification:
+### Local quality checks
+
+Run the following command from the repository root with Bash, awk, Python 3.9+ and the Flutter SDK on your PATH. Configure the Android SDK and a compatible JDK (set JAVA_HOME if necessary). No connected device is needed.
 
 ```bash
-dart format .
-flutter analyze
-flutter test
+./tool/check_quality.sh
 ```
 
-Run the integration and additional quality checks documented in the repository as they become available. An Android release build requires an appropriate signing configuration; do not request or distribute the maintainer's signing keys.
+The script exits at the first failed step. It resolves packages with `flutter pub get --enforce-lockfile`. For intentional dependency updates, run `flutter pub get` separately and review the lockfile and license changes.
+
+1. Check formatting with `dart format --output=none --set-exit-if-changed .`. To fix a formatting failure, run `dart format` on the affected files and review the diff.
+2. Run `flutter analyze --no-pub --fatal-infos --fatal-warnings`. The Flutter lint baseline includes two additional documentation rules. An isolated probe in `test/implementation/check_documentation_lints.sh` checks a valid example and expects separate diagnostics for missing documentation and block comments. These two expected diagnostics are printed even on success.
+3. Run `flutter test --no-pub --coverage` with automatic discovery under `test/`. This includes implementation tests and any transferred specification tests. The LCOV summary counts only executable lines reported in `coverage/lcov.info`. Review the source paths as well as the percentage. There is no minimum percentage.
+4. Run `dart doc .` and open `doc/api/index.html` locally. Keep generated HTML and coverage reports out of Git.
+5. Run the Python implementation tests and the three license checks below. These build a debug APK and require access to Pub and Gradle dependencies on the first run.
+
+### GitHub Actions and required checks
+
+The [Quality workflow](.github/workflows/quality.yml) runs `./tool/check_quality.sh` on pushes and when pull requests are opened, reopened or updated. A push to a branch with an open PR can trigger both checks. The push checks the branch tip and the PR checks the proposed merge. Newer runs supersede older runs for the same event and ref. There are no path filters.
+
+The Ubuntu 24.04 job selects Java 25 and provisions Android API 36, Build Tools 36.0.0 and NDK 28.2.13676358. The Flutter Linux archive is checked against its SHA-256 before extraction. When updating Flutter, review the [official Linux release manifest](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json), the workflow pin, and both dependency and APK baselines together. Do not accept platform-specific differences without review.
+
+The job has read-only repository access. It uses no deployment credentials and uploads only the LCOV report as `line-coverage` for seven days after a successful run. If a check fails, inspect the first failing step and reproduce it with the local script.
+
+After a successful GitHub run, the maintainer can edit the active branch ruleset targeting `main` under **Settings → Rules → Rulesets → main-requires-pr**. Keep the pull request requirement, enable **Require status checks to pass** and select **Kanboard quality** from GitHub Actions. Keep this job name unique across workflows. Verify that a PR shows the check as required. See [GitHub's ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-status-checks-to-pass-before-merging).
+
+### Reviewing licenses
+
+To run the checks separately from the repository root:
+
+```bash
+flutter pub get --enforce-lockfile
+python3 -B -m unittest discover -s test/implementation -p 'test_*.py'
+python3 -B -u tool/license_audit/check.py
+```
+
+- **Dart.** The checker has a separate manifest and lockfile in `tool/license_audit/`. It verifies hosted packages against the allowlist in [policy.json](config/licenses/policy.json). Its temporary HOME isolates shell completion. No global installation is needed.
+- **Android.** Flutter prepares the wrapper and builds the debug APK. A Gradle init script reports resolved components for settings and project build classpaths (B), debug compile (C) and debug runtime (R). The [Android baseline](config/licenses/android-baseline.json) records the approved scope combination and reviewed license for each exact coordinate. A version bump appears as a removal and an addition. Check the changed POM, upstream terms, bundled files and tool usage. Keep the decision reference, date, approver, reason, version and scope for each special approval. Remove obsolete approvals.
+- **APK.** The [APK baseline](config/licenses/apk-baseline.json) tracks native libraries, Flutter assets, fonts and selected Android resources by path and SHA-256. Hash the decompressed bytes for NOTICES.Z. The Dart kernel is checked for presence only because normal code changes alter it. The audit checks the three notice files against their repository originals. It does not scan all DEX or generated code for copied material.
+
+Review failures under [Strategy 00 §6](.Strategy/00-architecture-and-code-conventions.md#6-third-party-dependencies--license-policy). Document findings and obtain the applicable approvals before editing reference files. Re-run the checks and review the policy diff. A changed native component requires review even when its license is already allowed. Verify recipient access and the actual distribution candidate separately. Never commit signing keys.
 
 ### Connecting a test device
 

@@ -1,0 +1,56 @@
+# Quality gates implementation report
+
+Work in progress on `scaffold/establish-quality-gates`, based on `131e863`. Local checks and license audit implemented. Remote CI and final acceptance remain pending. No scope deviations.
+
+## Local verification
+
+Run `./tool/check_quality.sh` as described in CONTRIBUTING.md. Verified with Flutter 3.50.4 stable (fd84ba6db8) and Dart 3.14.4 on macOS x64. The application lockfile was unchanged after enforced resolution. Formatting checked four Dart files without rewriting them. Analysis passed with fatal warnings and infos. Flutter maintains the original build and native platform exclusions. No application or test directory was excluded.
+
+An implementation probe uses a temporary package, the actual analyzer configuration and resolved package paths. A valid declaration passed. Missing documentation and a block doc comment each failed separately with the expected rule and source location. The examples never enter the application tree.
+
+Four Flutter implementation tests passed. The added startup test calls the real main function. Automatic test discovery covers future transferred tests. No specification tests were present or authored. LCOV initially reported only app.dart. With startup exercised, it reports app.dart (2/2) and main.dart (1/1). These three instrumented lines say little about future feature coverage. No percentage threshold applies. Native dart doc generated two public libraries with zero warnings and errors. Git ignores doc/api and coverage.
+
+## License tool evaluation
+
+Tests used a temporary Pub cache and copies of the resolved package metadata. No checker entered the application manifest or lockfile. The first Very Good CLI help invocation installed shell completion. Its appended shell block was reverted and generated completion files moved to temporary storage. Use a disposable HOME and PUB_CACHE for future isolated runs.
+
+| Candidate | Observed result |
+| --- | --- |
+| [very_good_cli](https://cli.vgv.dev/docs/commands/check_licenses) 1.8.0 | All 27 hosted package names and licenses matched the bootstrap inventory. MIT tool license. |
+| [license_checker](https://pub.dev/packages/license_checker) 1.6.2 | Native YAML configuration. Exit 70 with the same two allowed licenses. Reported missing standalone licenses for flutter_test and flutter_localizations and classified the multi-license sky_engine archive as MIT. |
+| dart_license_checker 1.2.1 and license_checker_for_github_action 0.0.6 | Registry manifests declare pre-Dart-3 SDK upper bounds. Lower priority on this toolchain. Neither was executed. |
+
+The maintainer approved very_good_cli 1.8.0 for hosted Dart dependencies. The pilot command below tests two licenses. Policy and supplemental checks remain subject to approval.
+
+```bash
+very_good packages check licenses --dependency-type=direct-main,direct-dev,transitive --allowed=BSD-3-Clause,Apache-2.0
+```
+
+- Exit 0 for 24 BSD-3-Clause and three Apache-2.0 detections. The CSV report matched the [manual baseline](../bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md) by name and license.
+- Exit 78 with a temporary BSD-only policy. The checker identified clock, fake_async and material_color_utilities.
+- Exit 78 after redirecting only the isolated package configuration for transitive async to a synthetic unclassified license. Real package files were unchanged.
+
+## Native inventory comparison
+
+An offline Gradle resolution on this branch reproduced all 193 bootstrap coordinates with identical versions and scopes. Of these, 143 were build-only, 43 were on both debug compile and runtime classpaths, six were runtime-only and one was compile-only. This comparison checks the graph only. It does not verify binary contents or release variants.
+
+## Approved strategy update
+
+The maintainer approved the three checks and mandatory review of every native change. Updated `.Strategy/00-architecture-and-code-conventions.md` §6.3 to pin the checker and distinguish the hosted, native and packaged inventories. Clarified fail-closed handling of additions, removals, versions and scopes. Updated the stale tooling reference in `.Strategy/04-release-and-store-checklist.md` §3.1 without changing release requirements. The split is necessary because hosted-package detection omits the SDK, Gradle and bundled material.
+
+## Three local license checks
+
+- The isolated `tool/license_audit/` manifest and lockfile pin very_good_cli 1.8.0 and its dependency tree. No global installation or application dependency change. The tool graph returned 79 detections including the CLI (63 BSD-3-Clause, 12 MIT, three Apache-2.0 and one BSD-2-Clause). Four SDK packages are checked separately by name with the Flutter version and engine revision. The application returned the 27 expected hosted licenses.
+- The Gradle init script checks build and debug classpaths against 193 reviewed coordinates. `config/licenses/policy.json` records 15 exact build approvals and their bootstrap decision references. Changes require manual review of the affected terms and evidence. The graph comparison does not independently reclassify POM terms or authenticate unchanged Maven coordinates.
+- The APK baseline came from the reviewed bootstrap debug APK (SHA-256 `ae9c6b5423c17ed8f2705164a13e3871383403141c27ee3fbd9eced8f072d45f`). It covers 80 entries including the Dart kernel by presence only. It checks generated notices after decompression, selected Android resources, native binaries and all Flutter assets. All three supplementary documents must also match the source files.
+- Six Python implementation tests exercise accepted and missing results, unsupported sources, scope and coordinate changes, approval restrictions, modified or missing notices, new fonts and binary changes. They use isolated inputs. No specification tests were created.
+
+## GitHub Actions
+
+Configured `.github/workflows/quality.yml` for pushes and pull requests with the stable job name `Kanboard quality`. The job uses Ubuntu 24.04, Java 25, Android API 36, Build Tools 36.0.0, NDK 28.2.13676358 and the SHA-256-pinned Flutter 3.50.4 Linux archive. Checkout and coverage upload are pinned to full revisions. The job invokes the same local script with read-only repository permissions. Only the successful LCOV result is uploaded for seven days.
+
+Local verification passed actionlint 1.7.12. A temporary copy of tracked and pending files without ignored build state passed the complete script under CI and GITHUB_ACTIONS on macOS with existing SDK and dependency caches. The debug build regenerated the wrapper. All 193 Gradle coordinates and 80 APK entries matched. Java 25 emitted a non-fatal native-access warning from Gradle. This run did not execute the Ubuntu setup or GitHub artifact upload.
+
+## Remaining work
+
+After push authorization, verify actual push and PR runs, review platform-specific results and record remote evidence. CONTRIBUTING.md describes how the maintainer can require Kanboard quality in main-requires-pr. Repository settings have not been verified. Keep manual review of uninspected material, release variants, notice access and distribution obligations. No Play uploads or GitHub settings changed.

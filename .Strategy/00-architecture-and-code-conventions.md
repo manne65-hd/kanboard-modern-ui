@@ -402,9 +402,13 @@ Do not create unnecessary wrappers for every package, especially for standard Fl
 
 ### 6.3 Automated License Verification Workflow
 
-Establish the dependency license quality gate during M0, as early as practical without delaying the early Internal App Sharing (IAS) upload. License compliance itself remains mandatory for that upload; a manual review is sufficient while automation is being established.
+Run the three license checks through `tool/check_quality.sh` locally and in CI. Keep internal policy, approvals and reviewed inventories under `config/licenses/`. Only the separate root `licenses/` texts and `THIRD_PARTY_NOTICES.md` are Flutter notice assets.
 
-Use a reproducible, versioned license policy and a pinned verification tool. Prefer a suitable tool's native configuration format over a custom policy engine. The suggested location `config/license-policy.yaml` is illustrative, pending tool selection.
+1. **Dart packages.** Pin `very_good_cli` 1.8.0 and its lockfile in a separate tool package. Use its native license allowlist for hosted direct, development, overridden and transitive dependencies of the app and audit tool. Compare the results with the resolved inventory. Fail on missing results, retrieval errors, unapproved licenses or unsupported sources. Verify the Flutter and engine versions and SDK package inventory separately.
+2. **Native dependencies.** Compare resolved Gradle component coordinates and build, compile and runtime scopes with the version-controlled Android inventory. Every addition, removal, version change or scope change blocks the check until reviewed, even for preferred licenses. Incomplete resolution must fail. Review the actual terms and affected material, record decisions under §6.1 and update only the approved entries. Never regenerate the baseline automatically to pass a build.
+3. **Packaged components.** Inspect the built artifact for native libraries, fonts, bundled assets and notices. Compare the reviewed inventory and content hashes, preserve generated license notices and verify that supplementary notices match the repository. Review changes before updating the reference. The initial check covers the Android debug APK. Check the actual candidate and its applicable graph separately when the build variant or distribution format changes.
+
+Automated comparisons support manual review of license terms, generated or embedded material and recipient access. While automation is being established, documented manual review is sufficient for early Internal App Sharing (IAS) under Strategy 04 §3.1. License compliance remains mandatory. No unresolved compliance issue may be waived by a successful inventory comparison.
 
 The workflow must:
 
@@ -414,8 +418,6 @@ The workflow must:
 4. Block excluded dependencies and unresolved terms. For review-required components, require the evidence and approvals specified in §6.1 for the actual use. Reassess when scope, integration or distribution changes.
 5. Record any approved review-required exception narrowly against the verified package/version and license, with approver, date, reason, and decision reference. Reevaluate on version changes; do not globally authorize a whole license class because of one package exception.
 6. Make the automated check a required merge status check for the protected `main` branch once established.
-
-The exact verification tool and configuration format remain open. Candidate tools include `dart_license_checker`, `license_checker`, `license_checker_for_github_action`, and the license command of `very_good_cli`. Validate actual capabilities and command-line options before selection. In particular, do not assume that `dart_license_checker --show-transitive-dependencies --fail-on-copyleft` is a valid or sufficient command.
 
 Verify the quality gate with controlled positive and negative cases, including a non-approved or unknown license that must cause a failing status. A green check alone is not evidence that the policy is enforced correctly.
 
