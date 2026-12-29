@@ -7,6 +7,20 @@ import zipfile
 from tool.license_audit import check
 
 
+class SnapshotTest(unittest.TestCase):
+    def test_only_reviewed_host_snapshot_matches(self):
+        mac = check.apk_baseline('darwin-x86_64')
+        linux = check.apk_baseline('linux-x86_64')
+        snapshot = check.ASSETS + 'isolate_snapshot_data'
+        self.assertEqual([key for key in mac if mac[key] != linux[key]], [snapshot])
+        for expected, other in ((mac, linux), (linux, mac)):
+            for digest in (other[snapshot], '0' * 64):
+                with self.assertRaises(ValueError):
+                    check.compare('APK', expected, {**expected, snapshot: digest})
+        with self.assertRaises(ValueError):
+            check.apk_baseline('unknown')
+
+
 class DartAuditTest(unittest.TestCase):
     def test_allowed_and_blocked_licenses(self):
         inventory = {'sample': '1.0.0'}

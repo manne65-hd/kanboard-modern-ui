@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import subprocess
 import sys
 import tempfile
@@ -144,10 +145,21 @@ def apk_inventory(archive):
     return inventory
 
 
+def apk_baseline(host):
+    # Flutter copies this debug asset from the build host's engine artifacts.
+    baseline = load(CONFIG / 'apk-baseline.json')
+    snapshot = ASSETS + 'isolate_snapshot_data'
+    hashes = baseline[snapshot]
+    if host not in hashes:
+        raise ValueError(f'Flutter isolate snapshot requires review for {host}')
+    baseline[snapshot] = hashes[host]
+    return baseline
+
+
 def check_apk(policy):
     with zipfile.ZipFile(APK) as archive:
         actual = apk_inventory(archive)
-        compare('APK contents', load(CONFIG / 'apk-baseline.json'), actual)
+        compare('APK contents', apk_baseline(f'{sys.platform}-{platform.machine()}'), actual)
         for path in policy['noticeAssets']:
             if archive.read(ASSETS + path) != (ROOT / path).read_bytes():
                 raise ValueError(f'Packaged notice differs from source: {path}')
