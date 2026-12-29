@@ -61,6 +61,12 @@ Pinned actions/cache v5.1.0 for the verified Flutter archive, hosted Pub package
 
 The follow-up passed actionlint, git diff --check and the complete local quality script on macOS, including four Flutter tests, seven Python tests, 193 Gradle coordinates and 80 APK entries.
 
+## Runner disk space
+
+[Push run on 4eb235d](https://github.com/manne65-hd/kanboard-modern-ui/actions/runs/52521682665/job/162492425383) failed after 8m13s with no space left while copying the debug APK. The snapshot check, coverage upload and cache saves did not run. The job did not measure which files exhausted the disk.
+
+Before checkout, the hosted Linux job now removes unused .NET and Haskell installations from fixed locations. It prints installation sizes and available space for the workspace and temporary storage before and after cleanup, before the quality script and even if the script fails. Cache and quality steps are unchanged. Local validation covered actionlint, Bash syntax and a mocked cleanup with a directory, a missing path and a symlink. Actual disk savings and cache saves require a hosted run. No strategy changes.
+
 ## Remaining work
 
 After push authorization, verify cold and warm cache runs, coverage upload and PR checks, review platform-specific results and record remote evidence. CONTRIBUTING.md describes how the maintainer can require Kanboard quality in main-requires-pr. Repository settings have not been verified. Keep manual review of uninspected material, release variants, notice access and distribution obligations. No Play uploads or GitHub settings changed.
