@@ -357,12 +357,22 @@ The project is published under the MIT License and aims for free, open-source di
 | Category | Examples | Treatment |
 | --- | --- | --- |
 | Preferred | MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, ISC, Zlib, CC0-1.0, Unlicense | Eligible after normal technical and license-compliance review |
-| Explicit review required | GPL, LGPL, AGPL, MPL-2.0, other copyleft licenses, unknown or ambiguous licenses, and other not yet classified licenses | No automatic acceptance; document compatibility, obligations, distribution implications, and obtain human approval where appropriate |
+| Component-specific permissive terms | Unicode, ICU and comparable notices | Document the applicable terms and how the project meets them before acceptance. |
+| Copyleft review | LGPL, MPL, EPL and similar licenses | Require explicit maintainer approval for the specific use after reviewing compatibility and obligations. |
+| Avoid where practical | GPL, AGPL | Prefer a suitable permissive alternative. Require explicit maintainer approval after a detailed compatibility and distribution review. |
+| Unknown or ambiguous terms | Missing, conflicting or unclassified declarations | Resolve the terms and apply the relevant category before acceptance. |
 | Excluded | Proprietary, non-commercial, SSPL, BSL, Commons Clause, and comparable restrictive terms | Not permitted under the current policy |
 
 These categories express project policy, not a claim that every copyleft license is legally incompatible with an MIT-licensed application. Review the actual license terms, version, integration model, and distribution obligations, and ensure the project's licensing and distribution remain compliant. An approval does not override legal obligations.
 
-Review direct and transitive dependencies, including native components where applicable. A server-side Kanboard plugin accessed through an API is not automatically an incorporated client dependency; assess its licensing separately.
+Preserve the MIT license for project-authored code. Record third-party terms separately. Public source availability alone does not demonstrate compatibility or satisfy attribution, source or relinking obligations.
+
+Review direct and transitive dependencies according to their actual use.
+
+- **Build and development tools.** Document the version, license, permitted use and evidence for tool-only scope. Check whether the tool contributes code, runtime libraries, templates or assets to the distributed output. Assess the tool itself for its actual use and any redistribution of the toolchain. A build classpath entry alone does not determine the license of the application.
+- **Distributed components.** Review everything delivered to users, including native and statically linked code, generated or copied material, fonts and other assets. Check the actual artifact and accompanying documentation for applicable notices, attribution, source and modification requirements. For mixed use, assess the tool and the material it contributes separately. Keep uncertain classifications open until verified.
+
+A server-side Kanboard plugin accessed through an API is not automatically an incorporated client dependency; assess its licensing separately.
 
 > **Permissive open-source licenses are preferred, but copyleft licenses are not categorically excluded. Dependencies must be evaluated based on technical merit, license compatibility, distribution requirements, and the long-term interests of the project.**
 
@@ -401,7 +411,7 @@ The workflow must:
 1. Resolve and inspect actual direct and transitive dependency versions, including development/build dependencies and relevant native libraries and bundled components. Document any necessary supplemental checks where a Dart tool cannot inspect native dependencies.
 2. Apply the same policy locally and in GitHub Actions, including on dependency updates.
 3. Accept preferred licenses only after applicable compliance checks.
-4. Block excluded, unrecognized, ambiguous, or review-required dependencies without the appropriate documented approval.
+4. Block excluded dependencies and unresolved terms. For review-required components, require the evidence and approvals specified in §6.1 for the actual use. Reassess when scope, integration or distribution changes.
 5. Record any approved review-required exception narrowly against the verified package/version and license, with approver, date, reason, and decision reference. Reevaluate on version changes; do not globally authorize a whole license class because of one package exception.
 6. Make the automated check a required merge status check for the protected `main` branch once established.
 

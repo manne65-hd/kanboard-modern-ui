@@ -1,0 +1,23 @@
+name: kanboard_modern_ui
+description: "A modern, mobile-first Flutter client for Kanboard."
+publish_to: 'none'
+version: 0.0.1+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - THIRD_PARTY_NOTICES.md
+    - licenses/unicode-icu.txt
+    - licenses/libjpeg-turbo.txt
