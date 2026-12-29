@@ -21,17 +21,22 @@ The main priority is a usable mobile board with reliable, precise drag-and-drop 
 - ✅ Prepare the initial privacy policy draft ([PRIVACY.md](PRIVACY.md)) based on the consolidated privacy strategy.
 - ⏳ Prepare GitHub issue templates for bug reports and feature requests, including privacy-safe diagnostic reporting guidelines.
 - ⏳ Resolve remaining strategy decisions, including card density and editing presentation when practical; they must not unnecessarily block the initial scaffold.
-- ⏳ Prepare the repository and MIT license, development and AI-assistance instructions, and GDW workflow configuration.
-- ⏳ Initialize the Flutter project with the permanent app identity, Android build configuration, pragmatic models/services/controllers/screens/widgets separation, and generated platform directories.
+- ✅ Prepare the repository and MIT license, development and AI-assistance instructions, and GDW workflow configuration.
+- ✅ Bootstrap the Android project with the permanent app identity, a Material 3 shell, a separate entry point and root widget, and a versioned dependency lockfile.
+- ⏳ Separate models, services, controllers, screens and widgets as features require them.
 - ⏳ Establish English/German localization, global device-language override, Light/Dark themes and global theme override.
 - ⏳ Establish versioned settings and safe defaults, global versus connection-specific domains, and platform-specific adapters only where needed.
+- ✅ Bundle third-party credits and the Unicode/ICU and libjpeg-turbo license texts. Review the bootstrap dependencies and build tools.
 - ⏳ Prepare the basic localized About/licenses experience with prominent Kanboard attribution.
-- ⏳ Establish independent specification and implementation testing, a separated Test Lab workflow and reproducible synthetic Kanboard integration fixtures as needed.
+- ✅ Add implementation tests for the application shell, orientation changes and bundled notices.
+- ⏳ Establish independent specification testing, a separated Test Lab workflow and reproducible synthetic Kanboard integration fixtures as needed.
 - ⏳ Establish English Dart `///` documentation comments for public contracts from the scaffold onward; configure `slash_for_doc_comments` and `public_member_api_docs` in the analyzer, include them in CI quality gates, and verify the native `dart doc` reference-generation workflow.
 - ⏳ Set up GitHub Actions for formatting, analysis, tests and dependency-license review; expand build checks incrementally.
 - ⏳ Prepare secure configuration and release signing without committing secrets.
-- ⏳ Refine the original app-icon concept, verify launcher masks, prepare appropriate store assets, and obtain or verify approval for third-party branding before use.
-- ⏳ Validate an early runnable Android scaffold on a physical device; optionally use Internal App Sharing as an early distribution check once applicable gates pass.
+- ✅ Install and verify the provisional adaptive launcher icon on the Redmi A5.
+- ⏳ Refine icon contrast, verify additional launcher masks, prepare appropriate store assets, and obtain or verify approval for third-party branding before use.
+- ✅ Validate the Android scaffold on a physical Redmi A5 running Android 15.
+- ⏳ Optionally test Internal App Sharing once recipients can access the notices and the candidate passes all applicable gates.
 
 **Acceptance:** A reproducibly buildable, runnable Android foundation with appropriate quality gates and architecture suitable for subsequent features. The framework should be extension-ready without premature implementation of a full hook system.
 

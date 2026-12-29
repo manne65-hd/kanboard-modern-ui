@@ -1,7 +1,7 @@
 {
     "rulesetMetadata": {
         "name": "Kanboard Modern-UI",
-        "version": "0.1.2",
+        "version": "0.1.3",
         "date": "2026-12-28",
         "author": "Manfred (Manne) Hoffmann"
     },
@@ -102,7 +102,7 @@
                     "aiInstructions": [
                         "Follow the repository-wide development workflow defined in AGENTS.md.",
                         "Use the version-controlled strategy documents in .Strategy/ as the binding architectural foundation.",
-                        "Use the shared initial scaffolding starter kit referenced by the active Branch Guide. If the kit is not yet available and the current branch is not intended to establish it, ask the developer for clarification before implementing.",
+                        "Use the shared initial scaffolding starter kit referenced in .branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16. If the kit is not yet available and the current branch is not intended to establish it, ask the developer for clarification before implementing.",
                         "Read the relevant documents and inspect the current implementation state before starting implementation.",
                         "Clarify unresolved requirements before implementation.",
                         "Implement only the foundation required by the current scaffold step.",
