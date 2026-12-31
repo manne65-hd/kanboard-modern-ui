@@ -24,4 +24,4 @@ The five papers are consolidated following the strategy audit. Section 5 of docu
 
 The [project roadmap](../ROADMAP.md) and [contribution guidelines](../CONTRIBUTING.md) are available in the repository root.
 
-Additional documentation, including the Kanboard demo setup guide (SETUP-KANBOARD-DEMO.md) and the independent specification testing guide (HOW-TO-INDEPENDENT-SPECIFICATION-TESTING.md), is planned.
+See the [independent Test Lab setup guide](../HOW-TO-INDEPENDENT-SPECIFICATION-TESTING.md), [testing workflow](../SPECIFICATION-TESTING-WORKFLOW.md) and [feature contract template](../templates/FEATURE-CONTRACT.md). The Kanboard demo setup guide (`SETUP-KANBOARD-DEMO.md`) is planned.

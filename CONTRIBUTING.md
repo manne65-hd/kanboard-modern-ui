@@ -159,7 +159,9 @@ The project uses two complementary test groups:
 
 Prefer a test-first workflow: approve requirements and public interfaces, design tests independently, observe an expected failure, implement the feature, and refactor while preserving the approved behavior.
 
-Where AI assists with test design, use a separate Test Lab repository or appropriately isolated workspace with only the approved strategy, feature specifications, contracts, fixtures and minimal stubs. The specification-test authoring context must not have access to the production implementation under test or its Git history. Verify real isolation rather than depending on a prompt alone.
+Use the [setup guide](HOW-TO-INDEPENDENT-SPECIFICATION-TESTING.md) and [contract-to-merge workflow](SPECIFICATION-TESTING-WORKFLOW.md). Draft the [feature contract](templates/FEATURE-CONTRACT.md) under `contracts/<module>/<feature>.md` using the [GDW module key](config/gdw/modules.jsonc). The maintainer approves the revision and transfers a reviewed copy to the same relative path in the Lab. Only approved inputs may accompany it.
+
+Under [Strategy 00 §7.4](.Strategy/00-architecture-and-code-conventions.md#74-independent-ai-assisted-test-development), the temporary exception permits a shared OS account with separate repositories, workspaces and fresh AI sessions. Never expose implementation material to the test author. Disclose unverified technical isolation in each handoff report. Review the exception after the first uploadable Android build.
 
 Transfer reviewed tests into the implementation repository, ideally in a separate commit before implementing the feature. Both test groups run in CI.
 
