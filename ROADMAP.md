@@ -29,9 +29,11 @@ The main priority is a usable mobile board with reliable, precise drag-and-drop 
 - ✅ Bundle third-party credits and the Unicode/ICU and libjpeg-turbo license texts. Review the bootstrap dependencies and build tools.
 - ⏳ Prepare the basic localized About/licenses experience with prominent Kanboard attribution.
 - ✅ Add implementation tests for the application shell, orientation changes and bundled notices.
-- ⏳ Establish independent specification testing, a separated Test Lab workflow and reproducible synthetic Kanboard integration fixtures as needed.
-- ⏳ Establish English Dart `///` documentation comments for public contracts from the scaffold onward; configure `slash_for_doc_comments` and `public_member_api_docs` in the analyzer, include them in CI quality gates, and verify the native `dart doc` reference-generation workflow.
-- ⏳ Set up GitHub Actions for formatting, analysis, tests and dependency-license review; expand build checks incrementally.
+- ✅ Document the separate [Test Lab workflow](SPECIFICATION-TESTING-WORKFLOW.md) and [contract format](templates/FEATURE-CONTRACT.md).
+- ✅ Rehearse independent test review, transfer and RED–GREEN–REFACTOR using a disposable example.
+- ⏳ Review the temporary organizational isolation exception after the first uploadable Android build. Technical isolation remains unverified.
+- ✅ Adopt English Dart documentation for public contracts, check documentation presence and style with `slash_for_doc_comments` and `public_member_api_docs`, verify the rules in CI and generate the API reference with `dart doc .`.
+- ✅ Run formatting, analysis, tests, documentation generation and dependency-license checks locally and on pull requests targeting `main`.
 - ⏳ Prepare secure configuration and release signing without committing secrets.
 - ✅ Install and verify the provisional adaptive launcher icon on the Redmi A5.
 - ⏳ Refine icon contrast, verify additional launcher masks, prepare appropriate store assets, and obtain or verify approval for third-party branding before use.

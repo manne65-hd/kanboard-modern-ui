@@ -461,7 +461,7 @@ Maintain these tests as the implementation evolves, without losing relevant beha
 
 ### 7.4 Independent AI-Assisted Test Development
 
-Use an independent Test Lab: a separate local repository or isolated workspace dedicated to specification-test authoring. It receives only:
+Use an independent Test Lab: a separate repository or isolated workspace dedicated to specification-test authoring. A dedicated private GitHub remote is permitted for version control, backup and cross-device work. It receives only:
 
 - Approved strategy documents and feature specifications.
 - Verified API contracts and agreed public class/method interfaces.
@@ -471,6 +471,8 @@ Use an independent Test Lab: a separate local repository or isolated workspace d
 The independent test-authoring AI context must not read the production implementation under test, its Git history, or any other material that would reveal implementation-specific expectations. The same AI product, such as Codex, may be used for both roles, provided their contexts are separated and the independence of the test authoring workspace is maintained.
 
 A second repository alone does not guarantee isolation. Verify the actual filesystem and repository access restrictions, rather than relying solely on a prompt asking an agent not to inspect the code.
+
+**Temporary maintainer-approved exception (initial development):** Organizational isolation is permitted to accelerate development towards the first uploadable Android build. The Test Lab may operate under the same OS user account as the development environment, provided separate repositories, workspaces and AI sessions are maintained and all handoffs remain under maintainer control. Technical accessibility alone does not require the test-authoring agent to stop; any inspection or retrieval of production implementation material remains prohibited. Disclose the absence of verified technical isolation in test handoff reports; do not claim technically verified independence. The maintainer will review this exception after the first uploadable Android build has been achieved. Technically enforced isolation remains the intended long-term setup.
 
 Workflow:
 
