@@ -100,6 +100,33 @@ jobs:
       - name: Run local quality checks
         run: ./tool/check_quality.sh
 
+      # Temporary diagnostic for the application settings PR. Remove after JNI review.
+      - name: Extract packaged JNI libraries for review
+        id: extract_jni
+        if: >-
+          failure() && github.head_ref == 'scaffold/setup-application-settings' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          hashFiles('build/app/outputs/flutter-apk/app-debug.apk') != ''
+        shell: bash
+        run: |
+          apk=build/app/outputs/flutter-apk/app-debug.apk
+          out=$(mktemp -d "$RUNNER_TEMP/jni-review.XXXXXXXX")
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            entry="lib/$abi/libdartjni.so"
+            unzip -q "$apk" "$entry" -d "$out"
+            (cd "$out" && sha256sum "$entry")
+          done
+          echo "directory=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Save Linux JNI libraries for review
+        if: failure() && steps.extract_jni.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: kb-mui-linux-jni-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.extract_jni.outputs.directory }}
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Show remaining disk space
         if: always()
         run: df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
