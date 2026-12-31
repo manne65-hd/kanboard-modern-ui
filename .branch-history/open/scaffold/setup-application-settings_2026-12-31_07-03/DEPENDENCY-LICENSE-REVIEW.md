@@ -2,7 +2,7 @@
 
 ## Scope and decision
 
-The maintainer approved shared_preferences ^2.5.6 to persist non-secret choices across restarts without a second Dart cache. The existing storage interface isolates the dependency. The Android implementation defaults to DataStore. Do not store credentials or business data here. This review covers the local Android debug build only. Repeat for distribution variants and changes to resolved components.
+The maintainer approved shared_preferences ^2.5.6 to persist non-secret choices across restarts without a second Dart cache. The existing storage interface isolates the dependency. The Android implementation defaults to DataStore. Do not store credentials or business data here. This review covers the local Android debug build and the three Linux-built JNI libraries extracted from the debug APK. Repeat for distribution variants and changes to resolved components.
 
 ## Dart and Flutter
 
@@ -60,7 +60,7 @@ The post-approval quality run verified 340 Gradle coordinates and scopes. The ex
 
 The local APK inventory covers 315 entries. It adds 229 AppCompat images matched by name to AndroidX AppCompat 1.1.0 resources and six native libraries across arm64-v8a, armeabi-v7a and x86_64. Merged library bytes matched the jni build output and DataStore Core Android 1.2.1 AAR respectively. Packaged bytes matched the stripped build outputs. libdartjni.so includes Dart BSD code and Apache-2.0 Android JNI code. libdatastore_shared_counter.so comes from AndroidX DataStore. The compiled launcher XML still references launcher_background and ic_launcher_foreground after resource renumbering.
 
-The generated license archive includes jni and the shared_preferences family. THIRD_PARTY_NOTICES.md supplements the archive with AndroidX, Kotlin serialization, Okio, JNI and Protocol Buffers terms. The BSD-3-Clause text comes from the resolved datastore-preferences-external-protobuf 1.2.1 JAR, supplemented by the [upstream copyright](https://github.com/protocolbuffers/protobuf/blob/main/LICENSE). All three notice assets were checked against the APK. Linux runner hashes have not been independently verified.
+The generated license archive includes jni and the shared_preferences family. THIRD_PARTY_NOTICES.md supplements the archive with AndroidX, Kotlin serialization, Okio, JNI and Protocol Buffers terms. The BSD-3-Clause text comes from the resolved datastore-preferences-external-protobuf 1.2.1 JAR, supplemented by the [upstream copyright](https://github.com/protocolbuffers/protobuf/blob/main/LICENSE). All three notice assets were checked against the APK.
 
 ## JNI reproducibility review
 
@@ -68,7 +68,21 @@ The first Linux pull request check for d0a355a verified the Gradle graph but rep
 
 Two isolated macOS debug builds with separate project directories and Pub caches used stable Clang debug paths. The subsequent repository build matched both reference builds for all three ABIs. The repository obtains the SDK directory from the Android Gradle Plugin. The JNI sources, compiler debug information, linker build ID generation and audit logic remain intact.
 
-Before updating the baseline, the previous APK was checked against its recorded hashes. For each replacement, all bytes outside the 20-byte GNU build ID value matched the previous file. No other monitored APK entry changed. The three full-file hashes in `config/licenses/apk-baseline.json` were updated and the standalone 315-entry check passed. The updated Linux build remains to be verified.
+Before updating the baseline, the previous APK was checked against its recorded hashes. For each replacement, all bytes outside the 20-byte GNU build ID value matched the previous file. No other monitored APK entry changed. The three full-file hashes in `config/licenses/apk-baseline.json` were updated and the standalone 315-entry check passed.
+
+### Linux artifact verification
+
+Two Linux runs of 17ecd96 reported identical full-file hashes per ABI. The temporary diagnostic in c72a111 extracted the three packaged libraries from the runner APK. Artifact `kb-mui-linux-jni-53003471633-1.zip` matched all three reported digests. The local APK matched all three existing macOS digests.
+
+| Android ABI | macOS bytes | Linux bytes |
+|---|---:|---:|
+| arm64-v8a | 98,112 | 97,928 |
+| armeabi-v7a | 57,664 | 57,480 |
+| x86_64 | 100,368 | 100,184 |
+
+For each pair the executable sections, data and program headers matched byte for byte. The macOS `.comment` section included one extra 184-byte Clang 19.0.1 identification string. The GNU build IDs, section size and affected file offsets also differed. These differences accounted for every byte. The comparison used in-memory copies only.
+
+The APK baseline retains separate complete SHA-256 digests for each ABI and build host. The audit selects only the current host's digest, including all ELF metadata. The temporary upload was removed. The Linux artifact was checked locally against the new selection logic. A fresh Linux CI run is still required to verify the complete workflow.
 
 ## Coordinate changes
 

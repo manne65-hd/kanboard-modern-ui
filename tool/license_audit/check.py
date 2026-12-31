@@ -146,13 +146,13 @@ def apk_inventory(archive):
 
 
 def apk_baseline(host):
-    # Flutter copies this debug asset from the build host's engine artifacts.
+    # Select one full-file digest per build host, never a union of allowed hashes.
     baseline = load(CONFIG / 'apk-baseline.json')
-    snapshot = ASSETS + 'isolate_snapshot_data'
-    hashes = baseline[snapshot]
-    if host not in hashes:
-        raise ValueError(f'Flutter isolate snapshot requires review for {host}')
-    baseline[snapshot] = hashes[host]
+    for path, hashes in baseline.items():
+        if isinstance(hashes, dict):
+            if host not in hashes:
+                raise ValueError(f'{path} requires review for {host}')
+            baseline[path] = hashes[host]
     return baseline
 
 

@@ -7,16 +7,28 @@ import zipfile
 from tool.license_audit import check
 
 
-class SnapshotTest(unittest.TestCase):
-    def test_only_reviewed_host_snapshot_matches(self):
+class BuildHostTest(unittest.TestCase):
+    def test_only_snapshot_and_jni_use_host_specific_hashes(self):
+        raw = check.load(check.CONFIG / 'apk-baseline.json')
+        paths = {
+            check.ASSETS + 'isolate_snapshot_data',
+            'lib/arm64-v8a/libdartjni.so',
+            'lib/armeabi-v7a/libdartjni.so',
+            'lib/x86_64/libdartjni.so',
+        }
         mac = check.apk_baseline('darwin-x86_64')
         linux = check.apk_baseline('linux-x86_64')
-        snapshot = check.ASSETS + 'isolate_snapshot_data'
-        self.assertEqual([key for key in mac if mac[key] != linux[key]], [snapshot])
-        for expected, other in ((mac, linux), (linux, mac)):
-            for digest in (other[snapshot], '0' * 64):
-                with self.assertRaises(ValueError):
-                    check.compare('APK', expected, {**expected, snapshot: digest})
+        self.assertEqual({k for k in mac if mac[k] != linux[k]}, paths)
+        for key in paths:
+            self.assertEqual(raw[key], {'darwin-x86_64': mac[key], 'linux-x86_64': linux[key]})
+            for expected, other in ((mac, linux), (linux, mac)):
+                with self.subTest(key=key, digest=expected[key]):
+                    self.assertRegex(expected[key], r'^[0-9a-f]{64}$')
+                    for digest in (other[key], '0' * 64):
+                        with self.assertRaises(ValueError):
+                            check.compare('APK', expected, {**expected, key: digest})
+
+    def test_unknown_build_host_fails(self):
         with self.assertRaises(ValueError):
             check.apk_baseline('unknown')
 
@@ -83,6 +95,13 @@ class ApkAuditTest(unittest.TestCase):
             for name, data in files.items():
                 archive.writestr(name, data)
             return check.apk_inventory(archive)
+
+    def test_jni_metadata_is_included_in_the_full_file_hash(self):
+        key = 'lib/arm64-v8a/libdartjni.so'
+        reviewed = self.inventory({key: b'code\0build-id-A'})
+        changed = self.inventory({key: b'code\0build-id-B'})
+        with self.assertRaises(ValueError):
+            check.compare('APK', reviewed, changed)
 
     def test_missing_notices_and_changed_or_added_binaries(self):
         files = {

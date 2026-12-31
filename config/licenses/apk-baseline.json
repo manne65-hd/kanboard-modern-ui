@@ -16,13 +16,22 @@
   "assets/flutter_assets/shaders/stretch_effect.frag": "bc7599dbbbaab310efe41520574138d21fb18a88c8fe4495ed79315309336f6f",
   "assets/flutter_assets/vm_snapshot_data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "lib/arm64-v8a/libVkLayer_khronos_validation.so": "9d45b66347bfcfbabca11bb2f2c4e7b11251e95451800e01f482f739f67ad01b",
-  "lib/arm64-v8a/libdartjni.so": "bff1e2f85d47bff7152a09aa75834a987554de4b1baaf8717e7e0d725f859cb5",
+  "lib/arm64-v8a/libdartjni.so": {
+    "darwin-x86_64": "bff1e2f85d47bff7152a09aa75834a987554de4b1baaf8717e7e0d725f859cb5",
+    "linux-x86_64": "da5c6ab043316d7052b54eabc975d020da3c1ec030ba70102688fc2ea3ce27fe"
+  },
   "lib/arm64-v8a/libdatastore_shared_counter.so": "178f89a2c6c9234ddf980dd4cd1f3616186a46b2b932aafa6707abd04c5fd76a",
   "lib/arm64-v8a/libflutter.so": "3332aba3a6295ca10e718e1fef5da0d6e4c56f6a0066eaec72bd7c59581e73d4",
-  "lib/armeabi-v7a/libdartjni.so": "fb53f32b1e99054b0ace0e871e7255f0ceec5ba68d3229aba159e594d71f10a6",
+  "lib/armeabi-v7a/libdartjni.so": {
+    "darwin-x86_64": "fb53f32b1e99054b0ace0e871e7255f0ceec5ba68d3229aba159e594d71f10a6",
+    "linux-x86_64": "79fef62e6198c9b49d682eafa5630060f71cc7fdf05355d53500f51988f9bc37"
+  },
   "lib/armeabi-v7a/libdatastore_shared_counter.so": "b4a465c02ee3ab581128ce8fedf83b40f6868c73c74b88e98908803229947e6a",
   "lib/armeabi-v7a/libflutter.so": "9dc5b45475e5682da707cbb3240dba66806003f3895f3eeffaa63dfabac43065",
-  "lib/x86_64/libdartjni.so": "50f944383aa186f7a0128a1556740969d2edb5b2c39ca8a8966e9c6c58860e44",
+  "lib/x86_64/libdartjni.so": {
+    "darwin-x86_64": "50f944383aa186f7a0128a1556740969d2edb5b2c39ca8a8966e9c6c58860e44",
+    "linux-x86_64": "748c4bf1f432c1ef20750e03f34f837d3cf3fa50cb231e36d027eb473d612d25"
+  },
   "lib/x86_64/libdatastore_shared_counter.so": "ccd1862ef8f854d2322f3ee07adebd107890ded3b7c96b8f3528ac99aab4a4f6",
   "lib/x86_64/libflutter.so": "04e02bd2d327444143243702daed587e8a0cb2e4f2ee8b34a1f6f707b86b19a6",
   "res/drawable-hdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png": "991f73be600ad8821a6743db54af513f9b047058e95066e22fcdd1d72032bc58",
