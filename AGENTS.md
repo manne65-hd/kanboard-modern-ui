@@ -9,7 +9,7 @@ These instructions establish the repository-wide working agreement for AI-assist
 - Author and maintain implementation tests in `test/implementation/`.
 - Do not author specification tests from this development context, including rehearsal tests. Only the separate Test Lab authors them. Its agent must never inspect or retrieve production code, Git history, diffs or Implementation Reports.
 - Apply the temporary organizational isolation exception in Strategy 00 §7.4. Separate repositories, workspaces and fresh AI sessions are mandatory. The same OS account is permitted. Disclose unverified technical isolation in each handoff report and review the exception after the first uploadable Android build.
-- Draft [contracts](templates/FEATURE-CONTRACT.md) at `contracts/<module>/<feature>.md` using the GDW module key. The maintainer approves each revision and controls all transfers. Follow the [independent testing workflow](SPECIFICATION-TESTING-WORKFLOW.md).
+- Draft [contracts](templates/FEATURE-CONTRACT.md) at `contracts/<module>/CONTRACT-<feature>.md` using the GDW module key. Keep prefixes and revision numbers out of the contract ID `<module>/<feature>`. Use the same feature name in `handoff/<module>/HANDOFF-REPORT-<feature>.md` in the Lab. Preserve the report filename when copying it beside the active `BRANCH_GUIDE.md`. The maintainer approves each revision and controls all transfers. Follow the [independent testing workflow](SPECIFICATION-TESTING-WORKFLOW.md).
 - You may transfer approved, independently authored specification tests into this repository as directed by the developer, run them and investigate failures.
 - If a specification test appears incorrect, report the conflict and request a developer decision. Any change or removal requires explicit developer approval and documented justification; never change test expectations simply to make the implementation pass.
 
@@ -55,7 +55,7 @@ The version-controlled strategy documents in `.Strategy/` are living documents. 
 
 Before completing a development branch, the AI agent shall create a Markdown Implementation Report in the corresponding branch-specific directory within `.branch-history/`. Use the actual directory associated with the active GDW Branch Guide; do not invent a new history path. If the directory cannot be identified, ask the developer for clarification.
 
-The filename shall meaningfully reflect the subject of the development branch.
+Name new reports `IMPLEMENTATION-REPORT-<feature>.md`. Use the feature component of the contract ID or a descriptive English kebab-case branch subject when no contract applies.
 
 The report shall summarize:
 

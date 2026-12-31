@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Contract ID | `scaffold/temperature-converter` |
-| Relative path | `contracts/scaffold/temperature-converter.md` |
+| Relative path | `contracts/scaffold/CONTRACT-temperature-converter.md` |
 | Revision | 2 |
 | Status | Approved |
 | Approval | Manfred (Manne) Hoffmann, maintainer, 2026-12-30 |

@@ -66,7 +66,7 @@ In the active development feature branch, ask the implementation agent to read t
 - Exact public types, method signatures, return values, import paths and asynchronous semantics as needed.
 - Relevant dependency interfaces, SDK constraints and permitted test dependencies.
 
-On the development side, start from `templates/FEATURE-CONTRACT.md`. Store the authoritative contract in the development repository at `contracts/<module>/<feature>.md`. Use the module key from `config/gdw/modules.jsonc` and an English kebab-case filename. Copy only the approved revision to the same relative path in the Lab. Keep the revision and approval status in the document. Revised behavior requires a new revision and fresh approval.
+On the development side, start from `templates/FEATURE-CONTRACT.md`. Store the authoritative contract in the development repository at `contracts/<module>/CONTRACT-<feature>.md`. Use the module key from `config/gdw/modules.jsonc` and an English kebab-case feature name. Copy only the approved revision to the same relative path in the Lab. Keep the revision and approval status in the document. Revised behavior requires a new revision and fresh approval.
 
 Review and approve the specification and contract before implementing the behavior. Record the approved revision. Resolve ambiguity rather than letting either agent invent requirements.
 
@@ -78,7 +78,7 @@ Transfer only reviewed inputs to the separate Test Lab:
 - Approved public interface contract (for example under `contracts/`).
 - Necessary synthetic fixtures, minimal interface stubs and toolchain details.
 
-The Test Lab agent derives deterministic tests from the contract and writes transferable files under `test/specification/`. It does not implement the feature. Lab-only harness code and stubs stay separate unless explicitly approved for transfer.
+The Test Lab agent derives deterministic tests from the contract and writes transferable files under `test/specification/`. It does not implement the feature. Lab-only harness code and stubs stay separate unless explicitly approved for transfer. Keep prefixes and revision numbers out of the contract ID `<module>/<feature>`. Use the same feature name in `handoff/<module>/HANDOFF-REPORT-<feature>.md` in the Lab.
 
 The maintainer reviews the tests and report, including execution status, assumptions, dependencies and isolation limitations. Remove sensitive details from the report before approval. Commit the reviewed Lab work locally when authorized. Push the Lab's private remote only as authorized by the maintainer.
 
@@ -91,9 +91,9 @@ After separate maintainer approval of the tests and report, the maintainer copie
 | Approved tests | Preserve the contract paths under `test/specification/<module>/` |
 | Reviewed English Handoff Report | `HANDOFF-REPORT-<feature>.md` beside the active branch's `BRANCH_GUIDE.md` in `.branch-history/` |
 
-Use the contract filename stem for `<feature>`. Check the actual branch history directory before copying. Transfer only explicitly approved additional fixtures. Keep Lab-only scaffolding and instructions in the Lab.
+Use the feature component of the contract ID `<module>/<feature>` without the `CONTRACT-` prefix or revision. Preserve the Lab report filename on transfer. Check the actual branch history directory before copying. Transfer only explicitly approved additional fixtures. Keep Lab-only scaffolding and instructions in the Lab.
 
-The implementation agent reviews the files against the approved revision and raises any discrepancy before staging. With maintainer authorization, commit the tests and report together in a separate pre-implementation commit. Include the approved contract if it is still unversioned. Keep the later Implementation Report separate and private to the development side.
+The implementation agent reviews the files against the approved revision and raises any discrepancy before staging. With maintainer authorization, commit the tests and report together in a separate pre-implementation commit. Include the approved contract if it is still unversioned. Keep the later `IMPLEMENTATION-REPORT-<feature>.md` separate and private to the development side.
 
 See [the setup guide, Section 6](HOW-TO-INDEPENDENT-SPECIFICATION-TESTING.md#6-direct-transfer-into-the-active-development-branch) for the application settings example and Git commands. The maintainer may copy the two reviewed root guides into the Lab together. Keep each repository's own `AGENTS.md`.
 

@@ -110,7 +110,7 @@ A public contract needs enough information to make a test meaningful and executa
 
 The maintainer manually copies reviewed inputs to the Lab. Keep approved strategy revisions aligned. When updating this guide and its companion, copy just the two reviewed Markdown files between repository roots. Keep each repository's own `AGENTS.md`. Development paths in these guides are instructions for the maintainer and development side only. The Lab agent must never follow them into the development workspace.
 
-In the development repository, use `templates/FEATURE-CONTRACT.md` and the module key from `config/gdw/modules.jsonc`. Keep one contract per cohesive feature at `contracts/<module>/<feature>.md`. Use an English kebab-case feature name and create directories only as needed. For example, application settings uses `contracts/scaffold/application-settings.md`.
+In the development repository, use `templates/FEATURE-CONTRACT.md` and the module key from `config/gdw/modules.jsonc`. Keep one contract per cohesive feature at `contracts/<module>/CONTRACT-<feature>.md`. Use an English kebab-case feature name and create directories only as needed. Keep prefixes and revision numbers out of the contract ID `<module>/<feature>`. Use the same feature name in `handoff/<module>/HANDOFF-REPORT-<feature>.md` in the Lab. For example, application settings uses `contracts/scaffold/CONTRACT-application-settings.md`.
 
 The development repository owns the authoritative revision. Keep the revision and approval status inside the document. After a substantive change, increment the revision, return it to Draft and obtain fresh maintainer approval. Copy the approved file manually to the same relative path in the Lab. Do not copy the development repository or its history. Review the Lab report against that exact revision before approving the return transfer.
 
@@ -144,13 +144,13 @@ Toolchain and runner: [verified constraints]
 
 ### Disposable rehearsal for this scaffold
 
-The disposable package was specific to the synthetic rehearsal. For product features, follow Section 6 directly. To repeat the exercise, review `contracts/scaffold/temperature-converter.md`, revision 2. Transfer only the approved contract to the same Lab path. Use a fresh Lab session and the prompt below. Review the returned report and test separately. On the development side use a disposable Dart package outside the application repository, with the package name and runner specified in the contract. Rehearse a separate test commit in disposable history if practical. Record the observed results and any limitations in the branch report. Never add rehearsal code or tests to the app.
+The disposable package was specific to the synthetic rehearsal. For product features, follow Section 6 directly. To repeat the exercise, review `contracts/scaffold/CONTRACT-temperature-converter.md`, revision 2. Transfer only the approved contract to the same Lab path. Use a fresh Lab session and the prompt below. Review the returned report and test separately. On the development side use a disposable Dart package outside the application repository, with the package name and runner specified in the contract. Rehearse a separate test commit in disposable history if practical. Record the observed results and any limitations in the branch report. Never add rehearsal code or tests to the app.
 
 ### Suggested prompt for the independent agent
 
 **Rehearsal prompt** (after approval)
 
-> Read your Test Lab AGENTS.md. Use only the approved revision of `contracts/scaffold/temperature-converter.md` as feature input. Confirm the revision and isolation status. Stop if the contract is a draft or ambiguous. Author the independent tests and supply the separate handoff report described in the contract. Do not fetch production material or implement the converter. Keep any harness and stubs in the Lab. Report exactly what you ran.
+> Read your Test Lab AGENTS.md. Use only the approved revision of `contracts/scaffold/CONTRACT-temperature-converter.md` as feature input. Confirm the revision and isolation status. Stop if the contract is a draft or ambiguous. Author the independent tests and supply the separate handoff report described in the contract. Do not fetch production material or implement the converter. Keep any harness and stubs in the Lab. Report exactly what you ran.
 
 **Reusable feature prompt**
 
@@ -171,9 +171,9 @@ With maintainer authorization, commit reviewed Lab files using explicit paths. A
 
 ```bash
 git status
-git add -- contracts/scaffold/application-settings.md \
+git add -- contracts/scaffold/CONTRACT-application-settings.md \
   test/specification/scaffold/application_settings_test.dart \
-  handoff/application-settings.md
+  handoff/scaffold/HANDOFF-REPORT-application-settings.md
 git diff --cached --stat
 git diff --cached
 git commit -m "Specification tests: approved feature contract"
@@ -189,7 +189,7 @@ The maintainer copies the approved files manually from the Lab into the developm
 
 1. On the development side, confirm the checked-out GDW branch. Follow `.ai-local/BRANCH_GUIDE.md` to the matching guide in `.branch-history/`. Use the actual directory containing that guide. Stop if the branch or guide does not match.
 2. Copy each approved test unchanged to the contract's exact relative path under `test/specification/<module>/`. Copy additional shared fixtures only when explicitly approved. Leave Lab-only stubs, tooling, Git metadata and agent instructions behind.
-3. Copy the reviewed English report from the Lab's `handoff/` directory alongside the matching `BRANCH_GUIDE.md`. Name the development copy `HANDOFF-REPORT-<feature>.md` using the contract filename stem. Keep it separate from the development agent's Implementation Report. Version both reports in the development repository. Never send the Implementation Report back to the Lab.
+3. Copy the reviewed English report from `handoff/<module>/HANDOFF-REPORT-<feature>.md` in the Lab to the directory containing the matching `BRANCH_GUIDE.md`. Preserve the filename. Keep it separate from the development agent's `IMPLEMENTATION-REPORT-<feature>.md`. Version both reports in the development repository. Never send the Implementation Report back to the Lab.
 4. Leave the incoming files unstaged. Check existing files before replacing them. Apply Section 8 to any revision of previously approved tests.
 
 ### Example for application settings
@@ -198,7 +198,7 @@ All destinations are relative to the development repository root. The timestamp 
 
 | Artifact | Development destination |
 |---|---|
-| Approved contract already present | `contracts/scaffold/application-settings.md` |
+| Approved contract already present | `contracts/scaffold/CONTRACT-application-settings.md` |
 | Unchanged Lab test | `test/specification/scaffold/application_settings_test.dart` |
 | Reviewed Lab report | `.branch-history/open/scaffold/setup-application-settings_2026-12-31_07-03/HANDOFF-REPORT-application-settings.md` |
 
@@ -211,7 +211,7 @@ After maintainer authorization, commit the approved tests and report together be
 ```bash
 git branch --show-current
 git status --short --untracked-files=all
-git add -- contracts/scaffold/application-settings.md \
+git add -- contracts/scaffold/CONTRACT-application-settings.md \
   test/specification/scaffold/application_settings_test.dart \
   .branch-history/open/scaffold/setup-application-settings_2026-12-31_07-03/HANDOFF-REPORT-application-settings.md
 git diff --cached --check

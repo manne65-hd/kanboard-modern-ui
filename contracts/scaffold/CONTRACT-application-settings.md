@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Contract ID | `scaffold/application-settings` |
-| Relative path | `contracts/scaffold/application-settings.md` |
+| Relative path | `contracts/scaffold/CONTRACT-application-settings.md` |
 | Revision | 2 |
 | Status | Approved |
 | Approval | Manfred (Manne) Hoffmann, maintainer, 2026-12-31 |
