@@ -34,6 +34,9 @@ The version-controlled strategy documents in `.Strategy/` are living documents. 
 
 ## 2. Guided Development Workflow (GDW)
 
+- Only the maintainer may edit GDW configuration files and branch rules, including [the module registry](config/gdw/modules.jsonc). AI agents must treat them as read-only.
+- Agents may propose module assignments or feature names based on the roadmap. If a module is missing, wait for the maintainer to register it before creating any directories for that module.
+- Use only registered module keys. Reuse the exact same key across `inputs/<module>/`, `contracts/<module>/`, `test/specification/<module>/` and `handoff/<module>/` wherever these paths apply.
 - The developer creates new development branches using the Guided Development Workflow (GDW) extension.
 - AI agents must not independently create development branches or switch between active development branches.
 - Determine the currently checked-out Git branch before starting work.
