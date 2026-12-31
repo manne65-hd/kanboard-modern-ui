@@ -3,14 +3,14 @@
 | Field | Value |
 |---|---|
 | Contract ID | `<module>/<feature>` |
-| Relative path | `contracts/<module>/<feature>.md` |
+| Relative path | `contracts/<module>/CONTRACT-<feature>.md` |
 | Revision | 1 |
 | Status | Draft |
 | Approval | Pending maintainer review |
 | Scope | Product feature |
 | Approved references | <document, section and revision, or self-contained> |
 
-Use a module key from [GDW](../config/gdw/modules.jsonc) and an English kebab-case feature name. Keep one stable path per cohesive feature in both repositories. The development copy is authoritative. Replace placeholders, remove these instructions and omit irrelevant sections. Increment the revision and return to Draft when changing approved behavior. Record maintainer approval and date for the exact revision before handoff.
+Use a module key from [GDW](../config/gdw/modules.jsonc) and an English kebab-case feature name. Keep one stable path per cohesive feature in both repositories. Keep prefixes and revision numbers out of the contract ID `<module>/<feature>`. Use the same feature name in `handoff/<module>/HANDOFF-REPORT-<feature>.md` in the Lab. The development copy is authoritative. Replace placeholders, remove these instructions and omit irrelevant sections. Increment the revision and return to Draft when changing approved behavior. Record maintainer approval and date for the exact revision before handoff.
 
 ## Purpose and boundaries
 

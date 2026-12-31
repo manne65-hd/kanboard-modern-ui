@@ -98,9 +98,7 @@ If needed, add a small local package with a minimal pubspec and stub exports at 
 
 ## 3. When to start the first real specification tests
 
-During the first two scaffold branches, build the app and establish the quality tools. During the third, verify this independent process. Perform a small synthetic, disposable rehearsal of the handoff, review and development-side RED–GREEN–REFACTOR cycle to satisfy the scaffold branch acceptance criteria. No product tests are needed for contracts that do not yet exist.
-
-The first useful opportunities are branch 4 (persisted settings and safe defaults), branch 5 (language switching) and branch 6 (theme switching). Before the implementation agent writes that behavior:
+The temperature converter exercise completed the one-time rehearsal. Product testing starts with persisted application settings and safe defaults, followed by language and theme selection. Before the implementation agent writes that behavior:
 
 1. Ask the implementation agent to read the relevant strategy and propose the public contracts, behavior and acceptance criteria.
 2. Review and approve the requirements and signatures. Clarify any open points; update strategy documents in the current development branch if required.
@@ -110,7 +108,10 @@ A public contract needs enough information to make a test meaningful and executa
 
 ## 4. Prepare a per-feature handoff
 
-The maintainer exports an explicit allowlist to the Test Lab, rather than syncing whole directories. Use a sanitized handoff folder or manual file transfer. Review what will be sent before sending it. Keep the approved strategy documents in the Lab aligned with the corresponding approved revisions in the development repository; never automatically sync implementation material. Use the [feature contract template](templates/FEATURE-CONTRACT.md) in the development repository. Keep one contract per cohesive feature at `contracts/<module>/<feature>.md`. Select the exact module key from [GDW](config/gdw/modules.jsonc), use an English kebab-case feature name and create directories only as needed. For example, a future settings contract could use `contracts/scaffold/application-settings.md`.
+The maintainer manually copies reviewed inputs to the Lab. Keep approved strategy revisions aligned. When updating this guide and its companion, copy just the two reviewed Markdown files between repository roots. Keep each repository's own `AGENTS.md`. Development paths in these guides are instructions for the maintainer and development side only. The Lab agent must never follow them into the development workspace.
+
+In the development repository, use `templates/FEATURE-CONTRACT.md` and the module key from `config/gdw/modules.jsonc`. Only module keys defined in `config/gdw/modules.jsonc` (Guided Development Workflow extension) are permitted, and that exact `<module>` key must be reused consistently across `inputs/<module>/`, `contracts/<module>/`, `test/specification/<module>/` and `handoff/<module>/`. All GDW configuration files and branch rules are strictly maintainer-owned and hands-off for agents; agents may suggest module assignments, but only the maintainer edits `config/gdw/modules.jsonc`.
+ Keep one contract per cohesive feature at `contracts/<module>/CONTRACT-<feature>.md`. Use an English kebab-case feature name and create directories only as needed. Keep prefixes and revision numbers out of the contract ID `<module>/<feature>`. Use the same feature name in `handoff/<module>/HANDOFF-REPORT-<feature>.md` in the Lab. For example, application settings uses `contracts/scaffold/CONTRACT-application-settings.md`.
 
 The development repository owns the authoritative revision. Keep the revision and approval status inside the document. After a substantive change, increment the revision, return it to Draft and obtain fresh maintainer approval. Copy the approved file manually to the same relative path in the Lab. Do not copy the development repository or its history. Review the Lab report against that exact revision before approving the return transfer.
 
@@ -144,13 +145,13 @@ Toolchain and runner: [verified constraints]
 
 ### Disposable rehearsal for this scaffold
 
-Review [temperature conversion, revision 2](contracts/scaffold/temperature-converter.md). Transfer only the approved contract to the same Lab path. Use a fresh Lab session and the prompt below. Review the returned report and test separately. On the development side use a disposable Dart package outside the application repository, with the package name and runner specified in the contract. Rehearse a separate test commit in disposable history if practical. Record the observed results and any limitations in the branch report. Never add rehearsal code or tests to the app.
+The disposable package was specific to the synthetic rehearsal. For product features, follow Section 6 directly. To repeat the exercise, review `contracts/scaffold/CONTRACT-temperature-converter.md`, revision 2. Transfer only the approved contract to the same Lab path. Use a fresh Lab session and the prompt below. Review the returned report and test separately. On the development side use a disposable Dart package outside the application repository, with the package name and runner specified in the contract. Rehearse a separate test commit in disposable history if practical. Record the observed results and any limitations in the branch report. Never add rehearsal code or tests to the app.
 
 ### Suggested prompt for the independent agent
 
 **Rehearsal prompt** (after approval)
 
-> Read your Test Lab AGENTS.md. Use only the approved revision of `contracts/scaffold/temperature-converter.md` as feature input. Confirm the revision and isolation status. Stop if the contract is a draft or ambiguous. Author the independent tests and supply the separate handoff report described in the contract. Do not fetch production material or implement the converter. Keep any harness and stubs in the Lab. Report exactly what you ran.
+> Read your Test Lab AGENTS.md. Use only the approved revision of `contracts/scaffold/CONTRACT-temperature-converter.md` as feature input. Confirm the revision and isolation status. Stop if the contract is a draft or ambiguous. Author the independent tests and supply the separate handoff report described in the contract. Do not fetch production material or implement the converter. Keep any harness and stubs in the Lab. Report exactly what you ran.
 
 **Reusable feature prompt**
 
@@ -164,13 +165,16 @@ Review [temperature conversion, revision 2](contracts/scaffold/temperature-conve
 - [ ] Intended imports and destination-relative paths match the agreed public contract.
 - [ ] Test Lab-only stubs and tooling clearly distinguished from transferable fixtures.
 - [ ] Test author reports the contract revision, actual execution/compile status, known assumptions and current isolation limitations.
-- [ ] If requirements or tests need a decision, resolve it before approving transfer.
+- [ ] Check that the report is safe to version in the development repository. Exclude credentials, private paths, confidential environment details and raw logs containing sensitive data. Resolve issues in the Lab before transfer.
+- [ ] Obtain explicit maintainer approval for the tests and reviewed report before copying them. Contract approval alone does not approve the tests.
 
-Commit the reviewed Test Lab work locally using explicit paths. For example:
+With maintainer authorization, commit reviewed Lab files using explicit paths. Adjust the example to the actual Lab filenames:
 
 ```bash
 git status
-git add inputs/ contracts/ test/specification/ handoff/
+git add -- contracts/scaffold/CONTRACT-application-settings.md \
+  test/specification/scaffold/application_settings_test.dart \
+  handoff/scaffold/HANDOFF-REPORT-application-settings.md
 git diff --cached --stat
 git diff --cached
 git commit -m "Specification tests: approved feature contract"
@@ -178,32 +182,45 @@ git commit -m "Specification tests: approved feature contract"
 
 Add necessary Lab harness/stubs files separately if they are intended to be versioned. Do not stage local caches or confidential files. Adjust the commands and commit message to the actual paths and feature. The maintainer may push the reviewed work to the Lab's own private remote and use its protected-main PR workflow.
 
-## 6. Transfer into the active development branch
+## 6. Direct transfer into the active development branch
 
-The maintainer performs or explicitly directs the transfer. The independent test agent must not gain access to the development repo by doing it.
+The maintainer copies the approved files manually from the Lab into the development checkout. Product work needs no separate handoff folder, temporary Git repository or second test run in a disposable package. Keep the workspaces separate. Never give the Lab agent access to the development repository or synchronize entire directories.
 
-Export only the reviewed test files and approved shared synthetic fixtures/contract files, preserving relative paths. For an isolated VM/workspace use an approved file-transfer mechanism; a shared bidirectional mount of the entire production repository is not acceptable. The implementation-side staging folder should contain only the approved transfer bundle.
+### Destinations
 
-Example: after transfer, on the **development side only**, with the GDW feature branch already created:
+1. On the development side, confirm the checked-out GDW branch. Follow `.ai-local/BRANCH_GUIDE.md` to the matching guide in `.branch-history/`. Use the actual directory containing that guide. Stop if the branch or guide does not match.
+2. Copy each approved test unchanged to the contract's exact relative path under `test/specification/<module>/`. Copy additional shared fixtures only when explicitly approved. Leave Lab-only stubs, tooling, Git metadata and agent instructions behind.
+3. Copy the reviewed English report from `handoff/<module>/HANDOFF-REPORT-<feature>.md` in the Lab to the directory containing the matching `BRANCH_GUIDE.md`. Preserve the filename. Keep it separate from the development agent's `IMPLEMENTATION-REPORT-<feature>.md`. Version both reports in the development repository. Never send the Implementation Report back to the Lab.
+4. Leave the incoming files unstaged. Check existing files before replacing them. Apply Section 8 to any revision of previously approved tests.
+
+### Example for application settings
+
+All destinations are relative to the development repository root. The timestamp belongs to this branch only.
+
+| Artifact | Development destination |
+|---|---|
+| Approved contract already present | `contracts/scaffold/CONTRACT-application-settings.md` |
+| Unchanged Lab test | `test/specification/scaffold/application_settings_test.dart` |
+| Reviewed Lab report | `.branch-history/open/scaffold/setup-application-settings_2026-12-31_07-03/HANDOFF-REPORT-application-settings.md` |
+
+### Development review and separate commit
+
+The implementation agent checks the incoming files against the approved contract revision, including coverage, dependencies, imports, execution evidence and isolation disclosure. Report conflicts to the maintainer before staging or implementing. Never silently correct an independent expectation.
+
+After maintainer authorization, commit the approved tests and report together before implementation. Ensure the corresponding contract revision is already versioned or include it in this commit. Inspect the complete staged diff and exclude unrelated changes. This example includes a previously uncommitted contract.
 
 ```bash
 git branch --show-current
-git status
-```
-
-Verify you are on the intended feature/scaffold branch, not main. Set BUNDLE to the actual imported bundle path (outside the repo), then copy only approved files, for example:
-
-```bash
-BUNDLE="/absolute/path/to/reviewed-feature-bundle"
-mkdir -p test/specification
-# Example only: replace the file name with the actual approved artifact.
-cp "$BUNDLE/test/specification/language_selection_test.dart" test/specification/
-git add -- test/specification/language_selection_test.dart
+git status --short --untracked-files=all
+git add -- contracts/scaffold/CONTRACT-application-settings.md \
+  test/specification/scaffold/application_settings_test.dart \
+  .branch-history/open/scaffold/setup-application-settings_2026-12-31_07-03/HANDOFF-REPORT-application-settings.md
+git diff --cached --check
 git diff --cached
-git commit -m "test: add approved independent language specification"
+git commit -m "Add approved application settings specification tests and handoff report"
 ```
 
-Keep approved tests in their appropriate subdirectories if required. Transfer explicitly approved shared fixtures in the same logical step; inspect the full diff and avoid unintentionally overwriting existing tests. Do not copy the Lab's pubspec, .git, AGENTS.md or production-looking stubs wholesale. The separate pre-implementation commit is important evidence of independent test authorship; if an intermediate commit is not appropriate, document the reason and preserve traceability.
+Run RED on the active development branch. Keep these tests in the application suite for future regression checks.
 
 ## 7. RED → GREEN → REFACTOR
 
@@ -224,7 +241,7 @@ Normally demonstrate RED locally and document the actual result in the developme
 Example verification in the development repository after the approved test transfer:
 
 ```bash
-flutter test test/specification/language_selection_test.dart
+flutter test test/specification/scaffold/application_settings_test.dart
 # After implementation:
 flutter test
 flutter analyze
@@ -234,7 +251,7 @@ Use the actual transferred test path and commands verified for the installed SDK
 
 ### Suggested prompt for the implementation agent after transfer
 
-> The approved contract and independently authored Specification Tests for this feature are now in the active branch. Use the root AGENTS.md, active GDW Branch Guide and approved requirements. Verify the transferred tests and expected RED before real code where practical. Implement the agreed behavior and appropriate Implementation Tests. Run the required checks and report results, including any conflict with the approved specification. Do not change specification-test expectations without my explicit approval.
+> The approved contract, independent tests and Handoff Report are in the active branch. Review both incoming files against the approved revision and report any conflicts. Wait for authorization before committing the transfer or starting implementation. Use the root AGENTS.md, active GDW Branch Guide and approved requirements. Verify the transferred tests and expected RED before real code where practical. Implement the agreed behavior and appropriate Implementation Tests. Run the required checks and report results, including any conflict with the approved specification. Do not change specification-test expectations without my explicit approval.
 
 ## 8. When a specification test appears wrong
 

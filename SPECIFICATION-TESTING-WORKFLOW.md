@@ -39,7 +39,7 @@ flowchart TD
     C{"Maintainer approves?"}
     D["Test Lab<br/>Author specification tests"]
     E{"Maintainer approves tests?"}
-    F["Transfer and commit approved tests<br/>in development repository"]
+    F["Copy approved tests and report<br/>Review and commit before implementation"]
     G["RED<br/>Run tests before real implementation"]
     H["GREEN<br/>Implement feature and implementation tests"]
     I["REFACTOR<br/>Improve code if useful"]
@@ -66,7 +66,7 @@ In the active development feature branch, ask the implementation agent to read t
 - Exact public types, method signatures, return values, import paths and asynchronous semantics as needed.
 - Relevant dependency interfaces, SDK constraints and permitted test dependencies.
 
-Start from [the contract template](templates/FEATURE-CONTRACT.md). Store the authoritative contract in the development repository at `contracts/<module>/<feature>.md`. Use the [GDW module key](config/gdw/modules.jsonc) and an English kebab-case filename. Copy only the approved revision to the same relative path in the Lab. Keep the revision and approval status in the document. Revised behavior requires a new revision and fresh approval.
+On the development side, start from `templates/FEATURE-CONTRACT.md`. Store the authoritative contract in the development repository at `contracts/<module>/CONTRACT-<feature>.md`. Use the module key from `config/gdw/modules.jsonc` and an English kebab-case feature name. Only module keys already defined in `config/gdw/modules.jsonc` (Guided Development Workflow extension) are permitted. All GDW configuration files (including `config/gdw/modules.jsonc` and branch rules) are strictly maintainer-owned and hands-off for agents; the implementation agent may propose a module or feature name from the roadmap, but only the maintainer registers or modifies modules before directories are created under `<module>/`. Copy only the approved revision to the same relative path in the Lab. Keep the revision and approval status in the document. Revised behavior requires a new revision and fresh approval.
 
 Review and approve the specification and contract before implementing the behavior. Record the approved revision. Resolve ambiguity rather than letting either agent invent requirements.
 
@@ -78,15 +78,24 @@ Transfer only reviewed inputs to the separate Test Lab:
 - Approved public interface contract (for example under `contracts/`).
 - Necessary synthetic fixtures, minimal interface stubs and toolchain details.
 
-The Test Lab agent derives deterministic tests from the contract and writes transferable files under `test/specification/`. It does not implement the feature. Lab-only harness code and stubs stay separate unless explicitly approved for transfer.
+The Test Lab agent derives deterministic tests from the contract and writes transferable files under `test/specification/`. It does not implement the feature. Lab-only harness code and stubs stay separate unless explicitly approved for transfer. Keep prefixes and revision numbers out of the contract ID `<module>/<feature>`. Use the same feature name in `handoff/<module>/HANDOFF-REPORT-<feature>.md` in the Lab.
 
-Review the tests and handoff report, including actual execution status, assumptions, dependencies and the current isolation limitation. Commit the reviewed Lab work locally. Push the Lab's private remote only as authorized by the maintainer.
+The maintainer reviews the tests and report, including execution status, assumptions, dependencies and isolation limitations. Remove sensitive details from the report before approval. Commit the reviewed Lab work locally when authorized. Push the Lab's private remote only as authorized by the maintainer.
 
-### Step C — Transfer and commit the tests
+### Step C — Transfer and commit the tests and Handoff Report
 
-Copy only the approved tests and any specifically approved shared fixtures or contract files into the active **development** feature branch under `test/specification/`.
+After separate maintainer approval of the tests and report, the maintainer copies both directly into the active GDW development branch and leaves them unstaged. The Lab agent never accesses the development checkout. Only the synthetic rehearsal used a disposable package.
 
-Inspect the diff and create a separate pre-implementation commit where practical. Do not copy the Lab repository, its AGENTS.md, unrelated files or its entire stub environment.
+| Artifact | Destination in the development repository |
+|---|---|
+| Approved tests | Preserve the contract paths under `test/specification/<module>/` |
+| Reviewed English Handoff Report | `HANDOFF-REPORT-<feature>.md` beside the active branch's `BRANCH_GUIDE.md` in `.branch-history/` |
+
+Use the feature component of the contract ID `<module>/<feature>` without the `CONTRACT-` prefix or revision. Preserve the Lab report filename on transfer. Check the actual branch history directory before copying. Transfer only explicitly approved additional fixtures. Keep Lab-only scaffolding and instructions in the Lab.
+
+The implementation agent reviews the files against the approved revision and raises any discrepancy before staging. With maintainer authorization, commit the tests and report together in a separate pre-implementation commit. Include the approved contract if it is still unversioned. Keep the later `IMPLEMENTATION-REPORT-<feature>.md` separate and private to the development side.
+
+See [the setup guide, Section 6](HOW-TO-INDEPENDENT-SPECIFICATION-TESTING.md#6-direct-transfer-into-the-active-development-branch) for the application settings example and Git commands. The maintainer may copy the two reviewed root guides into the Lab together. Keep each repository's own `AGENTS.md`.
 
 ### Step D — RED, GREEN, REFACTOR
 
@@ -130,7 +139,7 @@ Record the actual RED/GREEN results and any limitations in the feature's Impleme
 
 | Phase | Local | GitHub |
 | --- | --- | --- |
-| Review and commit specification tests | Required where practical before implementation | Push optional |
+| Review and commit specification tests and Handoff Report | Required before implementation | Push optional |
 | Demonstrate RED | Required where meaningful and practical | Dedicated CI run optional |
 | Implement and verify GREEN | Required | Push optional |
 | Refactor if useful and rerun checks | Required after changes | Push optional |
@@ -185,7 +194,8 @@ The implementation agent may read and diagnose the test, but must not independen
 - [ ] Handoff report identifies the exact revision and discloses any unverified technical isolation.
 - [ ] Specification tests authored without production implementation access.
 - [ ] Reviewed tests and handoff report committed in the Test Lab.
-- [ ] Approved tests transferred and separately committed in the development branch where practical.
+- [ ] Maintainer approved and directly copied the tests and sanitized report to their development destinations.
+- [ ] Development review completed and tests and report committed together before implementation.
 - [ ] Expected RED verified locally, or legitimate already-passing behavior documented.
 - [ ] Feature and implementation tests completed; applicable tests and checks pass.
 - [ ] Refactoring checked if performed.

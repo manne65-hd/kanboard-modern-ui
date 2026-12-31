@@ -25,12 +25,14 @@ The main priority is a usable mobile board with reliable, precise drag-and-drop 
 - ✅ Bootstrap the Android project with the permanent app identity, a Material 3 shell, a separate entry point and root widget, and a versioned dependency lockfile.
 - ⏳ Separate models, services, controllers, screens and widgets as features require them.
 - ⏳ Establish English/German localization, global device-language override, Light/Dark themes and global theme override.
-- ⏳ Establish versioned settings and safe defaults, global versus connection-specific domains, and platform-specific adapters only where needed.
+- ✅ Persist versioned global language and theme preferences with safe defaults. Verify independent changes and recovery across Android process restarts on the Redmi A5.
+- ⏳ Keep future connection-specific configuration separate from global preferences and add platform adapters only where needed.
 - ✅ Bundle third-party credits and the Unicode/ICU and libjpeg-turbo license texts. Review the bootstrap dependencies and build tools.
 - ⏳ Prepare the basic localized About/licenses experience with prominent Kanboard attribution.
 - ✅ Add implementation tests for the application shell, orientation changes and bundled notices.
 - ✅ Document the separate [Test Lab workflow](SPECIFICATION-TESTING-WORKFLOW.md) and [contract format](templates/FEATURE-CONTRACT.md).
 - ✅ Rehearse independent test review, transfer and RED–GREEN–REFACTOR using a disposable example.
+- ✅ Complete the first product Test Lab cycle for [application settings](contracts/scaffold/CONTRACT-application-settings.md) with 66 independent tests passing locally.
 - ⏳ Review the temporary organizational isolation exception after the first uploadable Android build. Technical isolation remains unverified.
 - ✅ Adopt English Dart documentation for public contracts, check documentation presence and style with `slash_for_doc_comments` and `public_member_api_docs`, verify the rules in CI and generate the API reference with `dart doc .`.
 - ✅ Run formatting, analysis, tests, documentation generation and dependency-license checks locally and on pull requests targeting `main`.
