@@ -6,6 +6,7 @@
     "flutter",
     "flutter_localizations",
     "flutter_test",
+    "flutter_web_plugins",
     "sky_engine"
   ],
   "allowed": [
@@ -30,6 +31,14 @@
       "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
       "reason": "Unmodified character detection for the data binding compiler only. No redistribution.",
       "license": "MPL-1.1",
+      "scope": "B"
+    },
+    "com.sun.activation:javax.activation:1.2.0": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-31",
+      "reference": ".branch-history/open/scaffold/setup-application-settings_2026-12-31_07-03/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Android SDK repository tooling only. Unmodified, no redistribution.",
+      "license": "CDDL-1.1 / GPL-2.0 with Classpath Exception",
       "scope": "B"
     },
     "com.sun.istack:istack-commons-runtime:3.0.8": {
@@ -62,6 +71,14 @@
       "reference": ".branch-history/open/scaffold/bootstrap-flutter-app_2026-12-28_23-16/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
       "reason": "Retain notices for the reviewed build-only utilities. No redistribution.",
       "license": "Eclipse Distribution License - v 1.0",
+      "scope": "B"
+    },
+    "javax.annotation:javax.annotation-api:1.3.2": {
+      "approver": "Manfred (Manne) Hoffmann",
+      "date": "2026-12-31",
+      "reference": ".branch-history/open/scaffold/setup-application-settings_2026-12-31_07-03/DEPENDENCY-LICENSE-REVIEW.md#build-tool-review",
+      "reason": "Java annotations for the Android build only. Unmodified, no redistribution.",
+      "license": "CDDL-1.0 / GPL-2.0 with Classpath Exception",
       "scope": "B"
     },
     "net.java.dev.jna:jna-platform:5.6.0": {
