@@ -62,6 +62,14 @@ The local APK inventory covers 315 entries. It adds 229 AppCompat images matched
 
 The generated license archive includes jni and the shared_preferences family. THIRD_PARTY_NOTICES.md supplements the archive with AndroidX, Kotlin serialization, Okio, JNI and Protocol Buffers terms. The BSD-3-Clause text comes from the resolved datastore-preferences-external-protobuf 1.2.1 JAR, supplemented by the [upstream copyright](https://github.com/protocolbuffers/protobuf/blob/main/LICENSE). All three notice assets were checked against the APK. Linux runner hashes have not been independently verified.
 
+## JNI reproducibility review
+
+The first Linux pull request check for d0a355a verified the Gradle graph but reported different SHA-256 values for libdartjni.so on arm64-v8a, armeabi-v7a and x86_64. The original Linux binaries were unavailable for byte comparison. Local rebuilds reproduced the original app and probe hashes by varying the debug compilation directory. Changing the JNI source root also affected the build ID.
+
+Two isolated macOS debug builds with separate project directories and Pub caches used stable Clang debug paths. The subsequent repository build matched both reference builds for all three ABIs. The repository obtains the SDK directory from the Android Gradle Plugin. The JNI sources, compiler debug information, linker build ID generation and audit logic remain intact.
+
+Before updating the baseline, the previous APK was checked against its recorded hashes. For each replacement, all bytes outside the 20-byte GNU build ID value matched the previous file. No other monitored APK entry changed. The three full-file hashes in `config/licenses/apk-baseline.json` were updated and the standalone 315-entry check passed. The updated Linux build remains to be verified.
+
 ## Coordinate changes
 
 | Component | Previous scope | Current scope | License |

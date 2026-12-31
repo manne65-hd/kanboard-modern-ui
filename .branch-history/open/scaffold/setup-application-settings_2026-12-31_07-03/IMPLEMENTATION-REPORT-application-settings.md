@@ -80,6 +80,6 @@ Any missing, repeated or out-of-order stage, FAIL or timeout fails the run. Reco
 
 The adapter has not been wired into the visible application shell. Localization and theme controls belong to later branches.
 
-The local review covers the active GDW guide, implementation, tests, notices, license inventories and roadmap. The required GitHub Actions check runs on a pull request targeting main. It has not run for this branch. Final acceptance, commit and push await the maintainer.
+The local review covers the active GDW guide, implementation, tests, notices, license inventories and roadmap. The maintainer accepted the feature and d0a355a was pushed. The first Linux pull request run failed the APK check on three JNI hashes. The subsequent [JNI review](DEPENDENCY-LICENSE-REVIEW.md#jni-reproducibility-review) documents the Gradle debug path mapping and the three verified full-file baseline updates. The full local quality script passed again after the correction, including 74 Flutter tests, seven Python tests, 340 Gradle coordinates and 315 APK entries. The corrected build still requires Linux CI verification.
 
 No strategy documents changed. No deviations from the Branch Guide.

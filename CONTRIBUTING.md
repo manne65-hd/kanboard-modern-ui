@@ -89,6 +89,12 @@ python3 -B -u tool/license_audit/check.py
 
 Review failures under [Strategy 00 §6](.Strategy/00-architecture-and-code-conventions.md#6-third-party-dependencies--license-policy). Document findings and obtain the applicable approvals before editing reference files. Re-run the checks and review the policy diff. A changed native component requires review even when its license is already allowed. Verify recipient access and the actual distribution candidate separately. Never commit signing keys.
 
+#### Reproducing the Android JNI libraries
+
+The Android Gradle configuration limits debug path mapping to the `:jni` library project. Clang records `.` as its compilation directory and maps the JNI package and Android SDK roots to `/jni` and `/android-sdk`. Absolute paths in debug information can otherwise change the linker-generated GNU build ID even after stripping. The APK audit still hashes every byte of each `libdartjni.so`, including the build ID.
+
+When reviewing a mismatch, compare the extracted libraries for each ABI across fresh builds with distinct project and Pub cache paths. Check the resolved JNI version, NDK, CMake, compiler flags and ELF metadata before accepting a new full-file hash. A match across two builds on one host does not establish a match on another host. Investigate Linux runner differences separately.
+
 ### Connecting a test device
 
 Use a dedicated non-production Kanboard server and a least-privilege normal user. Personal user API tokens are preferred. Do not use global application API credentials or administrator accounts.
