@@ -30,7 +30,7 @@ The main priority is a usable mobile board with reliable, precise drag-and-drop 
 - ⏳ Prepare the basic localized About/licenses experience with prominent Kanboard attribution.
 - ✅ Add implementation tests for the application shell, orientation changes and bundled notices.
 - ✅ Document the separate [Test Lab workflow](SPECIFICATION-TESTING-WORKFLOW.md) and [contract format](templates/FEATURE-CONTRACT.md).
-- ⏳ Rehearse independent test review, transfer and RED–GREEN–REFACTOR using a disposable example.
+- ✅ Rehearse independent test review, transfer and RED–GREEN–REFACTOR using a disposable example.
 - ⏳ Review the temporary organizational isolation exception after the first uploadable Android build. Technical isolation remains unverified.
 - ✅ Adopt English Dart documentation for public contracts, check documentation presence and style with `slash_for_doc_comments` and `public_member_api_docs`, verify the rules in CI and generate the API reference with `dart doc .`.
 - ✅ Run formatting, analysis, tests, documentation generation and dependency-license checks locally and on pull requests targeting `main`.
