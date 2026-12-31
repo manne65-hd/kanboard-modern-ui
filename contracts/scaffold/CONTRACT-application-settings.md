@@ -4,13 +4,13 @@
 |---|---|
 | Contract ID | `scaffold/application-settings` |
 | Relative path | `contracts/scaffold/CONTRACT-application-settings.md` |
-| Revision | 2 |
+| Revision | 3 |
 | Status | Approved |
 | Approval | Manfred (Manne) Hoffmann, maintainer, 2026-12-31 |
 | Scope | Product feature, M0 |
 | References | Strategy 00 §§4.3, 11–13, Strategy 02 §5 and Strategy 04 §5. This handoff is self-contained. |
 
-**Revision 2 is approved for independent specification test authoring.** The resulting tests require separate maintainer approval before transfer.
+**Revision 3 is approved for independent specification test authoring.** The resulting tests require separate maintainer approval before transfer.
 
 ## Purpose and boundaries
 
@@ -20,7 +20,7 @@ This contract covers the global model, controller and storage boundary. Later fe
 
 ## Public interface
 
-Package: `kanboard_modern_ui`. The following Dart signatures describe the public surface. They are declarations for review, not a compilable library. Use Flutter's `Locale` from `dart:ui`, `ThemeMode` from `package:flutter/material.dart` and `ChangeNotifier` from `package:flutter/foundation.dart`.
+Package: `kanboard_modern_ui`. The following Dart signatures describe the public surface. They are declarations for review, not a compilable library. Use Flutter's `Locale` from `dart:ui`, `ThemeMode` from `package:material_ui/material_ui.dart` and `ChangeNotifier` from `package:flutter/foundation.dart`.
 
 ### Model
 
@@ -93,7 +93,7 @@ Schema version 1 is independent of the app version. A record representing both s
 |---|---|
 | `schemaVersion` | JSON integer 1 |
 | `language` | JSON null for system, otherwise the exact string from a supported locale's `toLanguageTag()`, e.g. `de`, `pt-BR` or `zh-Hans` |
-| `theme` | Exactly `system`, `light` or `dark`, corresponding to the three Flutter modes |
+| `theme` | Exactly `system`, `light` or `dark`, corresponding to the three `ThemeMode` values |
 
 Compare JSON by decoded content. Key order and whitespace have no significance. Each write contains exactly the three defined fields. Unknown fields in a version 1 record are ignored and discarded on the next write. No older application settings schema has shipped.
 
@@ -154,15 +154,16 @@ On the same controller, in order:
 
 ## Test environment and delivery
 
-- Flutter 3.50.4 stable, Dart 3.14.4, Flutter SDK libraries and `flutter_test` from the SDK. No plugin, real device, network or additional test dependency required.
+- Flutter 3.50.4 stable, Dart 3.14.4, Flutter SDK libraries, `flutter_test` from the SDK and `material_ui` 1.14.0. Use this version in the Lab to match the application lockfile. No plugin, real device, network or additional test dependency is required to run the tests once dependencies are resolved.
+- In the test and any Lab stubs that reference `ThemeMode`, use `import 'package:material_ui/material_ui.dart' show ThemeMode;`. Leave deprecation diagnostics enabled.
 - Use only this approved contract, synthetic records, controllable in-memory storage and minimal contract-only stubs. Keep Lab-only scaffolding separate. Include any required fake in the transferable test file.
 - Deliver `test/specification/scaffold/application_settings_test.dart`. Run `flutter test test/specification/scaffold/application_settings_test.dart` where available. Report compilation, execution and limitations accurately. A throwing stub alone does not demonstrate behavioral RED.
-- Supply a separate review report with the contract ID and revision, requirement coverage, files, dependencies, assumptions, execution results, open issues and isolation status. Disclose that technical isolation has not been verified under the temporary organizational exception. Never retrieve implementation material.
+- Supply a separate English report at `handoff/scaffold/HANDOFF-REPORT-application-settings.md` with the contract ID and revision, requirement coverage, files, dependencies, assumptions, execution results, open issues and isolation status. Disclose that technical isolation has not been verified under the temporary organizational exception. Never retrieve implementation material.
 - The maintainer reviews and approves the tests separately before transfer. The approved tests are committed separately before implementation in the development branch.
 
 ## Approved decisions
 
-The maintainer approved all four decisions as part of revision 1.
+The maintainer approved the following decisions in revision 1. Revision 3 changes only the source of `ThemeMode` in decision 1.
 
 1. Use the exact import paths and signatures above, including the name `SettingsController` for the application-wide settings controller.
 2. Require an explicit load, exact locale matching and the three-field JSON format. Discard unknown version 1 fields on a later write.
@@ -175,3 +176,4 @@ The maintainer approved all four decisions as part of revision 1.
 |---|---|---|
 | 1 | Approved by Manfred (Manne) Hoffmann on 2026-12-31 | Initial global settings contract with R1–R15 and storage schema version 1. |
 | 2 | Approved by Manfred (Manne) Hoffmann on 2026-12-31 | Following independent Lab review, clarified the priority and lifetime of the newer-schema write restriction across read failures (R6, R7, R8, R15) and classification by decoded Dart type without coercion (R3, R6). Public interfaces and storage schema version 1 remain unchanged. |
+| 3 | Approved by Manfred (Manne) Hoffmann on 2026-12-31 | Replace the deprecated `package:flutter/material.dart` import for `ThemeMode` with `package:material_ui/material_ui.dart` following the revision 2 Lab diagnostic. Specify the Lab dependency and handoff report path. R1–R15, method signatures and storage schema version 1 remain unchanged. |
