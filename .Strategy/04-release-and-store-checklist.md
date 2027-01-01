@@ -49,6 +49,8 @@ Use Google Play App Signing with a dedicated upload key for this application. Co
 
 Example location: `~/keystores/kanboard-modern-ui-upload.jks` (outside the repository).
 
+Keep Play App Signing enabled. Disable the installer check in [Google Play automatic protection](https://support.google.com/googleplay/android-developer/answer/10183279) for this app. This avoids adding runtime checks that prompt users who install from other sources to obtain the app through Google Play. The project keeps alternative distribution channels open.
+
 - [ ] Generate the dedicated upload keystore.
 - [ ] Configure Gradle release signing through local `android/key.properties` or equivalent secure configuration.
 - [ ] Exclude `key.properties`, keystores (`*.jks`, `*.keystore`) and credentials from Git.
@@ -158,6 +160,7 @@ Provide understandable localized errors for HTTP URLs, expired or untrusted cert
 - [ ] Publish an accurate, publicly accessible privacy policy (e.g. a hosted page backed by a version-controlled `PRIVACY.md`).
 - [ ] Complete Data Safety declarations based on actual implemented data flows, SDKs and applicable Google definitions, including the optional public demo. Do not assume that absence of developer telemetry automatically determines every declaration.
 - [ ] Reassess declarations whenever data handling changes.
+- [ ] Before introducing either HTTPS/TLS connections or secure credential storage in M1, reassess US export requirements for both features. Review the planned cryptographic functions, bundled libraries and intended distribution against current [Google Play export guidance](https://support.google.com/googleplay/android-developer/answer/113770) and [BIS guidance on cryptography for data confidentiality](https://www.bis.gov/learn-support/encryption-controls/cryptography-for-data-confidentiality) and [mass-market software](https://www.bis.gov/learn-support/encryption-controls/mass-market). Record the assessment, sources and any required classification, reporting or authorization steps in the relevant Implementation Report. Resolve applicable obligations before distribution.
 
 Additional release acceptance:
 - [ ] Verify least-privilege User API login and administrator rejection, including role revalidation, authentication failure handling and no automatic retry.
@@ -206,6 +209,7 @@ Apply these steps to both the M0 technical rollout and regular releases. For M0,
 
 - [ ] Complete the applicable Play Console declarations and pre-upload acceptance checks.
 - [ ] Build the signed AAB and verify the signing certificate (§2.3), version name and build number.
+- [ ] Before each AAB upload, verify in Play Console that Play App Signing is enabled and the installer check is disabled for the release (§2.3).
 - [ ] Create an Internal Testing release, upload the AAB and provide accurate release notes describing implemented functionality only.
 - [ ] Roll out to Internal Testing, configure the tester list (including the developer's account), accept the opt-in link and verify installation and behavior on the Xiaomi Redmi A5 through Google Play.
 - [ ] For M0, also invite the maintainer’s separate personal Google account. On the Redmi Note 15 Pro 5G, use that account to opt in and install the app from Google Play without USB debugging.
@@ -219,7 +223,7 @@ Milestones describe functional outcomes, not a complete feature-branch plan or g
 | Milestone | Scope and acceptance objective |
 | --- | --- |
 | **M0 – Project Foundation** | Flutter scaffold, repository and architecture structure, EN/DE localization, Light/Dark themes, global settings and independent configuration schema version, accessibility foundations, initial tests, GitHub Actions and release signing. Extension-ready architecture. **Complete the technical Internal Testing rollout and verification on both Redmi devices (§4.5).** |
-| **M1 – Connected Read-only Board** | Review the Test Lab isolation exception first (Strategy 00 §7.4). Secure connection management with separate global and per-connection settings (including multiple accounts on one server), verified User API login without administrator accounts, project selection, real swimlanes, columns and tasks, initial card layout with defined fields, density and text truncation, both semantic card color styles, foreground polling and manual refresh, connection health and portrait/landscape support. |
+| **M1 – Connected Read-only Board** | Review the Test Lab isolation exception first (Strategy 00 §7.4). Review US export requirements before implementing HTTPS/TLS or secure credential storage (§4.2). Secure connection management with separate global and per-connection settings (including multiple accounts on one server), verified User API login without administrator accounts, project selection, real swimlanes, columns and tasks, initial card layout with defined fields, density and text truncation, both semantic card color styles, foreground polling and manual refresh, connection health and portrait/landscape support. |
 | **M2 – Interactive Board** | Precise bidirectional continuous multi-column drag-and-drop with exact insertion position, horizontal single-step transitions, vertical auto-scroll, stable gesture state, task movement and persistence, optimistic UI, local state rollback, scoped concurrency, failure feedback and mandatory server reconciliation including automatic actions. Refine icon contrast, test launcher masks and prepare store graphics. **First regular Internal Testing release: v0.1.0.** |
 | **M3 – Task Management** | Create/edit tasks, user assignments, categories, tags and other relevant task properties; minimal updates, three-way field conflict detection, bounded RAM-only drafts and composite mutation partial-success handling. Decide on optional card density variants and finalize detail and editing layouts (Strategy 03 §5). |
 | **M4 – Extensibility & Demo Environment** | Typed hook registry and concrete reference extension points, public demo instance, built-in demo entry, server-side reset countdown plugin and corresponding client extension. Demo infrastructure may be prepared independently earlier. |

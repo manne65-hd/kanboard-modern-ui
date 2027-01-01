@@ -4,6 +4,29 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val uploadStore = providers.environmentVariable("KB_MUI_UPLOAD_STORE").orNull
+    ?.takeIf { it.isNotBlank() }?.let { file(it) }
+val uploadAlias = providers.environmentVariable("KB_MUI_UPLOAD_ALIAS").orNull
+val storeSecret = providers.environmentVariable("KB_MUI_STORE_PASSWORD").orNull
+val keySecret = providers.environmentVariable("KB_MUI_KEY_PASSWORD").orNull
+val uploadConfigured = uploadStore?.isFile == true && !uploadAlias.isNullOrBlank() &&
+    !storeSecret.isNullOrEmpty() && !keySecret.isNullOrEmpty()
+
+// Release artifacts must never fall back to debug signing or an unsigned build.
+val verifyUploadSigning = tasks.register("verifyUploadSigning") {
+    val configured = uploadConfigured
+    doLast {
+        if (!configured) {
+            throw GradleException(
+                "Release signing requires the upload keystore and tool/build_release.py."
+            )
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn(verifyUploadSigning)
+}
+
 android {
     namespace = "io.github.manne65_hd.kanboardmodernui"
     compileSdk = flutter.compileSdkVersion
@@ -28,11 +51,19 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            storeType = "JKS"
+            storeFile = uploadStore
+            storePassword = storeSecret
+            keyAlias = uploadAlias
+            keyPassword = keySecret
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 }
