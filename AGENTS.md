@@ -30,6 +30,10 @@ After the maintainer transfers a Handoff Report, review only the development cop
 - Treat the approved strategy documents as the binding architectural foundation. Do not silently change approved requirements or architectural decisions.
 - Keep changes focused. Clarify unresolved questions or conflicting instructions with the developer before implementation.
 
+### Maintaining German Translations
+
+The English documents at the repository root are authoritative. Whenever you change [README.md](README.md) or [ROADMAP.md](ROADMAP.md), update the corresponding German translation, [README.de.md](README.de.md) or [ROADMAP.de.md](ROADMAP.de.md), in the same branch. Before submitting the branch for review, verify that both versions agree on content, milestone status and version numbers, and that the language links work in both directions.
+
 ### Maintaining Strategy Documents
 
 The version-controlled strategy documents in `.Strategy/` are living documents. Implementation may reveal unresolved details, ambiguities or opportunities to refine the approved architecture.

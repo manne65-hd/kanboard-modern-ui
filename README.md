@@ -1,5 +1,7 @@
 # Kanboard Modern-UI
 
+**🇬🇧 English** · [🇩🇪 Deutsch](README.de.md)
+
 ![Status](https://img.shields.io/badge/Status-Proof_of_Concept-orange)
 ![Language](https://img.shields.io/badge/Language-Dart-0175C2?logo=dart&logoColor=white)
 ![Framework](https://img.shields.io/badge/Framework-Flutter-02569B?logo=flutter&logoColor=white)

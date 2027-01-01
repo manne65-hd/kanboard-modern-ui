@@ -1,5 +1,7 @@
 # Kanboard Modern-UI — Development Roadmap
 
+**🇬🇧 English** · [🇩🇪 Deutsch](ROADMAP.de.md)
+
 The roadmap translates the [project strategy](.Strategy/README.md) into staged functional milestones. It identifies implementation priorities and acceptance objectives, not a binding calendar schedule. All implementation tasks are currently planned unless marked otherwise after verification.
 
 The main priority is a usable mobile board with reliable, precise drag-and-drop on a real Android device. The first interactive release does not need a complete task editor or optional plugin support.
