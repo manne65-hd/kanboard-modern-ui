@@ -71,7 +71,7 @@ Kanboard Modern-UI soll über die JSON-RPC-Benutzer-API direkt mit deiner eigene
 - Destruktive Aktionen sind standardmäßig deaktiviert. Soweit solche Funktionen verfügbar sind, musst du sie ausdrücklich freischalten.
 - Die App kommt ohne Werbung, kostenpflichtige Premiumstufen, Abonnements, Tracking und Telemetrie aus. Nutzerdaten werden nicht monetarisiert.
 
-Einzelheiten findest du in den [Sicherheitsempfehlungen zur Kanboard-API](https://docs.kanboard.org/v1/api/#security), im [Entwurf der Datenschutzerklärung](PRIVACY.md) und in der [Projektstrategie](.Strategy/README.md).
+Einzelheiten findest du in den [Sicherheitsempfehlungen zur Kanboard-API](https://docs.kanboard.org/v1/api/#security), im [Entwurf der Datenschutzerklärung](PRIVACY.de.md) und in der [Projektstrategie](.Strategy/README.md).
 
 ## 🧩 Kompatibilität mit Kanboard-Plugins
 
@@ -94,7 +94,7 @@ Wie du deine Entwicklungsumgebung einrichtest und mitwirken kannst, erfährst du
 | [Roadmap](ROADMAP.de.md) | Meilensteine und mögliche künftige Funktionen |
 | [Hinweise zur Mitarbeit](CONTRIBUTING.md) | Entwicklungsumgebung, Programmierrichtlinien, Tests und Ablauf für Beiträge |
 | [Strategie](.Strategy/README.md) | Architekturentscheidungen, API- und Zustandsverträge, Bedienkonzept und Veröffentlichungsstrategie |
-| [Datenschutzerklärung](PRIVACY.md) | Datenschutzgrundsätze, Datenverarbeitung, Sicherheit und Aufbewahrung |
+| [Datenschutzerklärung](PRIVACY.de.md) | Datenschutzgrundsätze, Datenverarbeitung, Sicherheit und Aufbewahrung |
 
 ## § Lizenz
 

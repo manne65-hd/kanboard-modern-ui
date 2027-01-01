@@ -14,6 +14,17 @@ abstract final class AppTheme {
       brightness: brightness,
       surface: surface,
     );
-    return ThemeData(colorScheme: scheme, scaffoldBackgroundColor: surface);
+    return ThemeData(
+      colorScheme: scheme,
+      scaffoldBackgroundColor: surface,
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (context) => const ExcludeSemantics(
+          child: Text('←', style: TextStyle(fontSize: 24)),
+        ),
+        closeButtonIconBuilder: (context) => const ExcludeSemantics(
+          child: Text('×', style: TextStyle(fontSize: 24)),
+        ),
+      ),
+    );
   }
 }

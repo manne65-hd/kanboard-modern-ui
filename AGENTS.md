@@ -32,7 +32,15 @@ After the maintainer transfers a Handoff Report, review only the development cop
 
 ### Maintaining German Translations
 
-The English documents at the repository root are authoritative. Whenever you change [README.md](README.md) or [ROADMAP.md](ROADMAP.md), update the corresponding German translation, [README.de.md](README.de.md) or [ROADMAP.de.md](ROADMAP.de.md), in the same branch. Before submitting the branch for review, verify that both versions agree on content, milestone status and version numbers, and that the language links work in both directions.
+The English documents at the repository root are authoritative. Whenever you change one of these documents, update its German translation in the same branch.
+
+| English source | German translation |
+| --- | --- |
+| [README.md](README.md) | [README.de.md](README.de.md) |
+| [ROADMAP.md](ROADMAP.md) | [ROADMAP.de.md](ROADMAP.de.md) |
+| [PRIVACY.md](PRIVACY.md) | [PRIVACY.de.md](PRIVACY.de.md) |
+
+Before submitting the branch for review, verify that each affected pair agrees on content, milestone status, version numbers and applicable dates. Keep the privacy policy's draft or effective status consistent in both languages. Check that the language links work in both directions.
 
 ### Maintaining Strategy Documents
 

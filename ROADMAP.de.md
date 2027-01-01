@@ -20,7 +20,7 @@ Oberste Priorität hat ein gut bedienbares mobiles Board mit zuverlässigem, pr�
 ## 🏗️ M0 — Projektgrundlagen
 
 - ✅ Strategie erstmals gegenprüfen und die Dokumente 00–04 aufeinander abstimmen.
-- ✅ Auf Basis der abgestimmten Datenschutzstrategie einen ersten Entwurf der [Datenschutzerklärung](PRIVACY.md) erstellen.
+- ✅ Auf Basis der abgestimmten Datenschutzstrategie einen ersten Entwurf der [Datenschutzerklärung](PRIVACY.de.md) erstellen.
 - ⏳ GitHub-Issue-Vorlagen für Fehlermeldungen und Funktionswünsche erstellen und darin erklären, wie sich Diagnosedaten datenschutzgerecht übermitteln lassen.
 - ⏳ Noch offene Strategiefragen zum passenden Zeitpunkt klären, etwa die Informationsdichte der Karten und die Darstellung beim Bearbeiten. Sie sollen den Aufbau des Grundgerüsts nicht unnötig verzögern.
 - ✅ Repository, MIT-Lizenz, Anleitungen für die Entwicklung und KI-Unterstützung sowie die GDW-Konfiguration vorbereiten.
@@ -31,7 +31,7 @@ Oberste Priorität hat ein gut bedienbares mobiles Board mit zuverlässigem, pr�
 - ✅ Appweite Sprach- und Theme-Einstellungen mit Schemaversion und sicheren Standardwerten dauerhaft speichern. Auf dem Redmi A5 prüfen, dass sich beide unabhängig ändern lassen und nach Neustarts des Android-Prozesses wiederhergestellt werden.
 - ⏳ Künftige verbindungsspezifische Konfigurationen von den globalen Einstellungen trennen und plattformspezifische Adapter nur bei Bedarf hinzufügen.
 - ✅ Hinweise zu Drittanbietern und die Lizenztexte für Unicode/ICU und libjpeg-turbo mitliefern. Die anfänglichen Abhängigkeiten und Build-Werkzeuge prüfen.
-- ⏳ Eine lokalisierte Ansicht für App-Informationen und Lizenzen mit gut sichtbarem Hinweis auf Kanboard vorbereiten.
+- ✅ Eine lokalisierte Ansicht für App-Informationen und Lizenzen mit gut sichtbarem Hinweis auf Kanboard vorbereiten.
 - ✅ Implementation-Tests für die Grundoberfläche, den Wechsel der Bildschirmausrichtung und die mitgelieferten Lizenzhinweise ergänzen.
 - ✅ Den [Arbeitsablauf mit dem separaten Test Lab](SPECIFICATION-TESTING-WORKFLOW.md) und das [Contract-Format](templates/FEATURE-CONTRACT.md) dokumentieren.
 - ✅ Prüfung und Übernahme unabhängig erstellter Tests sowie den Ablauf RED–GREEN–REFACTOR an einem temporären Beispiel erproben.

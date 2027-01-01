@@ -107,6 +107,13 @@ Use a dedicated non-production Kanboard server and a least-privilege normal user
 
 USB port forwarding or emulator networking may help reach a local development server, but they do not enable an exception to HTTPS or certificate verification. Configure a properly trusted HTTPS endpoint accessible from the target device. Never add an insecure development-only authentication or certificate bypass.
 
+For a cold start during Android device tests, use the same intent as the launcher. Mixing a bare component start with launcher starts can leave multiple entries for the app in Recents. Replace `SERIAL` with the test device ID.
+
+```sh
+adb -s SERIAL shell am force-stop io.github.manne65_hd.kanboardmodernui
+adb -s SERIAL shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -f 0x10200000 -n io.github.manne65_hd.kanboardmodernui/.MainActivity
+```
+
 ## 3. Development Workflow
 
 1. Discuss or select an issue and clarify the feature requirements and acceptance criteria.

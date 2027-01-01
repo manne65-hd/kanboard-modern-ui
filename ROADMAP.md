@@ -31,7 +31,7 @@ The main priority is a usable mobile board with reliable, precise drag-and-drop 
 - ✅ Persist versioned global language and theme preferences with safe defaults. Verify independent changes and recovery across Android process restarts on the Redmi A5.
 - ⏳ Keep future connection-specific configuration separate from global preferences and add platform adapters only where needed.
 - ✅ Bundle third-party credits and the Unicode/ICU and libjpeg-turbo license texts. Review the bootstrap dependencies and build tools.
-- ⏳ Prepare the basic localized About/licenses experience with prominent Kanboard attribution.
+- ✅ Prepare the basic localized About/licenses experience with prominent Kanboard attribution.
 - ✅ Add implementation tests for the application shell, orientation changes and bundled notices.
 - ✅ Document the separate [Test Lab workflow](SPECIFICATION-TESTING-WORKFLOW.md) and [contract format](templates/FEATURE-CONTRACT.md).
 - ✅ Rehearse independent test review, transfer and RED–GREEN–REFACTOR using a disposable example.
