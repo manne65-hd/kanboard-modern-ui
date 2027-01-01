@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/app_localizations.dart';
+import 'setting_menu.dart';
 
 /// Opens the language picker from the navigation drawer.
 class LanguageMenu extends StatelessWidget {
@@ -20,29 +21,6 @@ class LanguageMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    return ListTile(
-      enabled: onSelect != null,
-      leading: const ExcludeSemantics(child: Text('🌐')),
-      title: Text(strings.language),
-      subtitle: Text(
-        selected == null
-            ? strings.systemDefault
-            : lookupAppLocalizations(selected!).languageName,
-      ),
-      onTap: onSelect == null
-          ? null
-          : () {
-              Scaffold.of(context).closeDrawer();
-              showDialog<void>(
-                context: context,
-                builder: (context) => _dialog(context),
-              );
-            },
-    );
-  }
-
-  Widget _dialog(BuildContext context) {
-    final strings = AppLocalizations.of(context);
     final languages = {
       for (final locale in AppLocalizations.supportedLocales)
         locale: lookupAppLocalizations(locale),
@@ -52,34 +30,19 @@ class LanguageMenu extends StatelessWidget {
         (a, b) =>
             languages[a]!.languageName.compareTo(languages[b]!.languageName),
       );
-    return SimpleDialog(
-      title: Text(strings.language),
-      children: [
-        for (final locale in <Locale?>[null, ...options])
-          ListTile(
-            leading: ExcludeSemantics(
-              child: Text(languages[locale]?.flag ?? '📱'),
-            ),
-            title: Text(
-              languages[locale]?.languageName ?? strings.systemDefault,
-            ),
-            selected: selected == locale,
-            trailing: selected == locale
-                ? const ExcludeSemantics(child: Text('✓'))
-                : null,
-            onTap: () {
-              Navigator.of(context).pop();
-              if (locale != selected) onSelect!(locale);
-            },
+    return SettingMenu<Locale?>(
+      title: strings.language,
+      symbol: '🌐',
+      selected: selected,
+      onSelect: onSelect,
+      options: {
+        null: (symbol: '📱', label: strings.systemDefault),
+        for (final locale in options)
+          locale: (
+            symbol: languages[locale]!.flag,
+            label: languages[locale]!.languageName,
           ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(strings.cancel),
-          ),
-        ),
-      ],
+      },
     );
   }
 }
