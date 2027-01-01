@@ -21,7 +21,7 @@ The main priority is a usable mobile board with reliable, precise drag-and-drop 
 
 - ✅ Initial strategy cross-audit and first consolidation of documents 00–04.
 - ✅ Prepare the initial privacy policy draft ([PRIVACY.md](PRIVACY.md)) based on the consolidated privacy strategy.
-- ⏳ Prepare GitHub issue templates for bug reports and feature requests, including privacy-safe diagnostic reporting guidelines.
+- ✅ Prepare GitHub issue templates for bug reports and feature requests, including privacy-safe diagnostic reporting guidelines.
 - ✅ Prepare the repository and MIT license, development and AI-assistance instructions, and GDW workflow configuration.
 - ✅ Bootstrap the Android project with the permanent app identity, a Material 3 shell, a separate entry point and root widget, and a versioned dependency lockfile.
 - ✅ Separate models, services, controllers, screens and widgets as features require them.

@@ -1,0 +1,83 @@
+name: Bug report
+description: Report a problem or crash in Kanboard Modern-UI, even if it happened only once.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Use synthetic examples only. Check the title, text, screenshots and attachments for personal data, real server URLs, credentials, API tokens and board content. Never post raw logs or server responses.
+
+        [Report suspected security vulnerabilities privately](https://github.com/manne65-hd/kanboard-modern-ui/security/advisories/new).
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: What happened instead? Remove private details from any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps in order. If you cannot reproduce the problem, describe what you did just before it happened.
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: App version and build number
+      description: Open Menu → About the app and copy the version line, e.g. Version 0.0.1 · Build 1. If unavailable, enter “Unknown”.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      description: For example, Redmi A5. Leave out serial numbers and device identifiers.
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: Operating system and version
+      description: For example, Android 15. Include the vendor OS version if relevant.
+    validations:
+      required: true
+  - type: input
+    id: server_version
+    attributes:
+      label: Kanboard server version
+      description: Include the version only if known and relevant. Omit the server address.
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: Frequency
+      description: How often does this happen?
+      options:
+        - Always
+        - Frequently
+        - Occasionally
+        - Only once
+        - Unable to determine
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnostic logs or screenshots (optional)
+      description: Review each line before pasting a sanitized excerpt or attaching a report. Crop or redact screenshots, including notifications. If unsure, leave this field empty.
+  - type: checkboxes
+    id: privacy_checklist
+    attributes:
+      label: Privacy check
+      options:
+        - label: I checked this public report and all attachments for secrets, personal data, real server URLs and private board content and removed any I found.
+          required: true

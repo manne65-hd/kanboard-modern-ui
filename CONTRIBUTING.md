@@ -10,10 +10,10 @@ The project is at its foundation stage. Some development tooling, workflows and 
 
 Read the [README](README.md), [Roadmap](ROADMAP.md) and relevant [strategy documents](.Strategy/README.md). The strategy contains the detailed decisions; this guide summarizes the everyday contribution workflow.
 
-- For bugs, open an issue describing expected and observed behavior, app/server versions where known, device/platform and reproducible steps.
+- For bugs, open a [public issue](https://github.com/manne65-hd/kanboard-modern-ui/issues/new/choose) describing expected and observed behavior, app/server versions where known, device/platform and reproducible steps.
 - For new functionality, API changes, dependencies, extensions or architecture changes, discuss the proposal before substantial implementation.
 - Never include real credentials, API tokens, confidential board content, unredacted server responses, or sensitive logs in public issues or pull requests. Use synthetic examples.
-- For a suspected security vulnerability, contact the maintainer privately through an appropriate verified reporting channel rather than posting exploit details publicly.
+- For a suspected security vulnerability, follow the [security policy](SECURITY.md) and [report it privately](https://github.com/manne65-hd/kanboard-modern-ui/security/advisories/new). Keep details out of public issues and pull requests.
 - Keep technical communication, code identifiers, comments and documentation in English. User-interface strings must be localized.
 
 ## 2. Development Environment

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/manne65-hd/kanboard-modern-ui/security/advisories/new
+    about: Send a private report to the maintainer. Never disclose vulnerabilities in public issues.
+  - name: Development roadmap
+    url: https://github.com/manne65-hd/kanboard-modern-ui/blob/main/ROADMAP.md
+    about: Check which features are planned or already available.

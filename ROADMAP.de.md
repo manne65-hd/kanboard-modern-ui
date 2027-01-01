@@ -21,7 +21,7 @@ Oberste Priorität hat ein gut bedienbares mobiles Board mit zuverlässigem, pr�
 
 - ✅ Strategie erstmals gegenprüfen und die Dokumente 00–04 aufeinander abstimmen.
 - ✅ Auf Basis der abgestimmten Datenschutzstrategie einen ersten Entwurf der [Datenschutzerklärung](PRIVACY.de.md) erstellen.
-- ⏳ GitHub-Issue-Vorlagen für Fehlermeldungen und Funktionswünsche erstellen und darin erklären, wie sich Diagnosedaten datenschutzgerecht übermitteln lassen.
+- ✅ GitHub-Issue-Vorlagen für Fehlermeldungen und Funktionswünsche erstellen und darin erklären, wie sich Diagnosedaten datenschutzgerecht übermitteln lassen.
 - ✅ Repository, MIT-Lizenz, Anleitungen für die Entwicklung und KI-Unterstützung sowie die GDW-Konfiguration vorbereiten.
 - ✅ Android-Projekt mit endgültiger App-Identität, einer Material-3-Oberfläche, getrenntem Einstiegspunkt und Root-Widget sowie einer versionierten Lockdatei für Abhängigkeiten einrichten.
 - ✅ Modelle, Dienste, Controller, Bildschirmansichten und Widgets entsprechend den Anforderungen der einzelnen Funktionen voneinander trennen.
