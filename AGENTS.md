@@ -15,6 +15,14 @@ These instructions establish the repository-wide working agreement for AI-assist
 
 This role separation is mandatory. Follow [Strategy 00, sections 7.2–7.5](.Strategy/00-architecture-and-code-conventions.md#72-specification-tests), particularly [section 7.4 — Independent AI-Assisted Test Development](.Strategy/00-architecture-and-code-conventions.md#74-independent-ai-assisted-test-development).
 
+### Handoff Report links after transfer
+
+After the maintainer transfers a Handoff Report, review only the development copy beside the active `BRANCH_GUIDE.md` before staging it.
+
+- Resolve relative Markdown links from the report's actual destination directory. Adjust links to the approved contract, specification tests and other transferred files as needed. Derive the paths from the repository layout instead of assuming a fixed directory depth.
+- Update any accompanying note that describes which repository layout the links use. Verify that each relative link resolves to the intended file and any referenced heading. Flag missing or ambiguous targets for the maintainer.
+- Limit edits to link destinations and the layout note. Preserve the report's findings, revision, test results and isolation disclosure. Leave the Lab original and specification tests untouched.
+
 ## 1. Project Guidance
 
 - Read [.Strategy/README.md](.Strategy/README.md) and the strategy documents relevant to the task.
