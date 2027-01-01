@@ -278,7 +278,9 @@ void main() {
     await tap(tester, english.retry);
     expect(find.text(english.schemaError), findsOneWidget);
     await tap(tester, '☰');
-    final controls = tester.widgetList<ListTile>(find.byType(ListTile));
+    final controls = tester
+        .widgetList<ListTile>(find.byType(ListTile))
+        .where((tile) => tile.subtitle != null);
     expect(controls, hasLength(2));
     expect(controls.every((tile) => !tile.enabled), isTrue);
   });

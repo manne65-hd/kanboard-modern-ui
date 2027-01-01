@@ -4,8 +4,9 @@ import '../controllers/settings_controller.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../models/app_settings.dart';
 import '../services/project_documents.dart';
-import '../widgets/language_menu.dart';
-import '../widgets/theme_menu.dart';
+import '../widgets/app_drawer.dart';
+import '../widgets/navigation_mark.dart';
+import '../widgets/project_link.dart';
 
 /// Temporary introduction while the app foundations are under development.
 class HomeScreen extends StatelessWidget {
@@ -34,15 +35,6 @@ class HomeScreen extends StatelessWidget {
   /// Saves the selected theme when editing is available.
   final ValueChanged<ThemeMode>? onTheme;
 
-  Future<void> _open(BuildContext context, ProjectDocument document) async {
-    final opened = await document.open(Localizations.localeOf(context));
-    if (!opened && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).linkError)),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
@@ -67,21 +59,10 @@ class HomeScreen extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
       ),
-      drawer: Drawer(
-        child: SafeArea(
-          child: ListView(
-            children: [
-              LanguageMenu(
-                selected: settings.localeOverride,
-                onSelect: locked ? null : onLanguage,
-              ),
-              ThemeMenu(
-                selected: settings.themeMode,
-                onSelect: locked ? null : onTheme,
-              ),
-            ],
-          ),
-        ),
+      drawer: AppDrawer(
+        settings: settings,
+        onLanguage: locked ? null : onLanguage,
+        onTheme: locked ? null : onTheme,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -150,8 +131,11 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   FilledButton(
-                    onPressed: () => _open(context, ProjectDocument.readme),
-                    child: Text(strings.readme),
+                    onPressed: () =>
+                        openProjectLink(context, ProjectDocument.readme),
+                    child: const NavigationMark.external().beside(
+                      strings.readme,
+                    ),
                   ),
                   const SizedBox(height: 24),
                   Card.filled(
@@ -169,9 +153,13 @@ class HomeScreen extends StatelessWidget {
                           const SizedBox(height: 6),
                           Text(strings.progress),
                           TextButton(
-                            onPressed: () =>
-                                _open(context, ProjectDocument.roadmap),
-                            child: Text(strings.roadmap),
+                            onPressed: () => openProjectLink(
+                              context,
+                              ProjectDocument.roadmap,
+                            ),
+                            child: const NavigationMark.external().beside(
+                              strings.roadmap,
+                            ),
                           ),
                         ],
                       ),

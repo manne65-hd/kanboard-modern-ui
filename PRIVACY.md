@@ -1,5 +1,7 @@
 # Privacy Policy — Kanboard Modern-UI
 
+**🇬🇧 English** · [🇩🇪 Deutsch](PRIVACY.de.md)
+
 > **Pre-release draft — not yet a statement of verified production behavior.**
 > This document describes the intended data handling of Kanboard Modern-UI, based on the approved project strategy. Before it becomes the effective privacy policy for a distributed version, its statements must be checked against the actual implementation, dependencies, supported platforms and services. Planned functionality is identified as such.
 

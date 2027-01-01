@@ -6,7 +6,7 @@ root=$PWD
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 git ls-files -z android | tar --null -T - -cf - | tar -xf - -C "$work"
-cp -R lib licenses l10n.yaml pubspec.yaml pubspec.lock THIRD_PARTY_NOTICES.md "$work/"
+cp -R lib licenses l10n.yaml pubspec.yaml pubspec.lock LICENSE THIRD_PARTY_NOTICES.md "$work/"
 cp test/implementation/scaffold/settings_device_probe.dart "$work/lib/main.dart"
 cd "$work"
 python3 - <<'PY'

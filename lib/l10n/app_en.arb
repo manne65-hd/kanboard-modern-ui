@@ -1,7 +1,9 @@
 {
   "@@locale": "en",
   "languageName": "English",
-  "@languageName": {"description": "Native name of this translation, with region if needed."},
+  "@languageName": {
+    "description": "Native name of this translation, with region if needed."
+  },
   "flag": "🇬🇧",
   "language": "Language",
   "theme": "Theme",
@@ -13,12 +15,51 @@
   "intro": "Kanboard Modern-UI is an independent mobile app for Kanboard, the open-source project management tool by Frédéric Guillot.",
   "preview": "This early preview lets you try the language and theme settings. Connecting to your own Kanboard server will be available later.",
   "milestone": "M0 · Foundations",
-  "progress": "The app remembers your language and preferred theme. App and license information will follow next.",
+  "progress": "The app remembers your language and theme. Open the menu for app details and licenses.",
   "readme": "Read the project overview",
   "roadmap": "View the roadmap",
   "readError": "Settings could not be loaded. System defaults are in use.",
   "schemaError": "A newer app version saved these settings. Update the app to change them.",
   "writeError": "Could not save this setting. Your previous choice still applies.",
   "retry": "Retry",
-  "linkError": "Could not open this link in a browser."
+  "linkError": "Could not open this link in a browser.",
+  "aboutApp": "About the app",
+  "openLicenses": "Open-source licenses",
+  "thanks": "Thank you, Kanboard!",
+  "credit": "Kanboard Modern-UI builds on the work of Frédéric Guillot, creator of Kanboard, and everyone who contributes to the project. Thank you for developing and maintaining Kanboard.",
+  "independent": "This independent client complements Kanboard. It is not an official product, a fork or a replacement for Kanboard.",
+  "website": "Kanboard website",
+  "upstream": "Kanboard on GitHub",
+  "developer": "Developer",
+  "sourceCode": "Source code",
+  "issues": "Report an issue or suggest a feature",
+  "privacyDraft": "Privacy policy (draft)",
+  "appLicense": "Kanboard Modern-UI · MIT License",
+  "thirdParty": "Third-party notices",
+  "noticeSource": "Show original text",
+  "noticeFormatted": "Formatted view",
+  "libraries": "Flutter and packages",
+  "unicode": "Unicode and ICU",
+  "originalTerms": "License texts are available offline in their original languages.",
+  "assetError": "Could not load this document.",
+  "versionUnavailable": "Version unavailable",
+  "versionLabel": "Version {version} · Build {buildNumber}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "buildNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "notHeading": "What this app is not",
+  "notStandalone": "Kanboard Modern-UI is not a standalone Kanban app. It is not an official Kanboard product, a fork, a reimplementation or a replacement for Kanboard.",
+  "purposeHeading": "What this app is",
+  "purpose": "Kanboard Modern-UI is an independent interface for Kanboard, designed for mobile devices.",
+  "goal": "The goal is to make Kanboard’s proven features easy to use on mobile devices while preserving its business logic, permissions and plugin ecosystem.",
+  "serverRequirement": "Board features require a running Kanboard instance. The app communicates with it through Kanboard’s built-in API.",
+  "communityCredit": "This project would not be possible without the work of Frédéric Guillot, the creator of Kanboard, and the many contributors in the Kanboard community.",
+  "appreciation": "Thank you for developing and maintaining this wonderful open-source software!"
 }
