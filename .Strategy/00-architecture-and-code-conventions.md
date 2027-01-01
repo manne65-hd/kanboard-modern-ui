@@ -823,8 +823,10 @@ The concrete feedback component (e.g. snackbar or dialog), navigation behavior, 
 
 Support English and German from M0 using Flutter localization with ARB resources (e.g. `app_en.arb` and `app_de.arb`).
 
-- Follow the device language by default; fall back to English if unsupported.
-- Offer a persistent global setting: System default / English / Deutsch.
+- Use Flutter's standard locale resolution for System default. Respect the device's ordered language preferences. Keep English first in the generated supported locales so it is the fallback when no match is available.
+- Offer a persistent global language selection. Show the localized System default option first, followed by the languages available in the generated supported locales. Sort a separate display list alphabetically by each language's native name (autonym), independently of the current UI language. Keep Flutter's resolution order unchanged.
+- Distinguish regional variants when needed, for example Português (Brasil) and Português (Portugal), both under P. Ignore decorative flags when sorting.
+- Use 🌐 for the language menu entry. The initial picker shows 📱 System default, 🇩🇪 Deutsch and 🇬🇧 English. Keep the text labels accessible and exclude decorative emoji from screen reader announcements.
 - Apply language changes immediately, without restarting the application.
 - Keep all translatable user-visible strings in localization resources, including errors, diagnostics navigation, About, and extension UI.
 - Allow additional language resources through community contributions.

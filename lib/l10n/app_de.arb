@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "languageName": "Deutsch",
+  "flag": "🇩🇪",
+  "language": "Sprache",
+  "systemDefault": "Systemstandard",
+  "cancel": "Abbrechen",
+  "welcome": "Dein Kanboard für unterwegs",
+  "intro": "Kanboard Modern-UI ist eine unabhängige mobile App für Kanboard, die Open-Source-Projektverwaltung von Frédéric Guillot.",
+  "preview": "In dieser frühen Vorschau kannst du die Sprache ausprobieren. Die Verbindung mit deinem eigenen Kanboard-Server folgt später.",
+  "milestone": "M0 · Grundlagen",
+  "progress": "Die App merkt sich deine Sprache. Als Nächstes folgen die Designauswahl und Lizenzinformationen.",
+  "readme": "Zur Projektübersicht",
+  "roadmap": "Zur Roadmap",
+  "readError": "Die Einstellungen konnten nicht geladen werden. Es gelten die Systemvorgaben.",
+  "schemaError": "Eine neuere App-Version hat diese Einstellungen gespeichert. Aktualisiere die App, um sie zu ändern.",
+  "writeError": "Die Sprache konnte nicht gespeichert werden. Deine bisherige Auswahl bleibt erhalten.",
+  "retry": "Erneut versuchen",
+  "linkError": "Der Link konnte nicht im Browser geöffnet werden."
+}

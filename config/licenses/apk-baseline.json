@@ -1,9 +1,10 @@
 {
-  "assets/flutter_assets/AssetManifest.bin": "5a2bc2cbbf105de7c3d415c132a13b959d5759764801ef81c301c16e8f44defa",
+  "assets/flutter_assets/AssetManifest.bin": "15f3ee2cbd6287725308338c014c99604f5d70ff8462552ff8e9667e7cd4937f",
   "assets/flutter_assets/FontManifest.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "assets/flutter_assets/NOTICES.Z": "d296e79f1515da12550f25cdbe5a9e64a3f4af502898a931b9f070569aeebfe8",
   "assets/flutter_assets/NativeAssetsManifest.json": "9548a31e4a048135c1d94f919328bfb62ae2c7bb3cab96557c7941daa97776cb",
   "assets/flutter_assets/THIRD_PARTY_NOTICES.md": "e1f03430ba0d675ef269a755223f6ee4be9409d62306586dd1991514b171788e",
+  "assets/flutter_assets/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": "366acbb9484724604846ac874458ac0ebd19bc5e2ce6341fdef31811e9972ff7",
   "assets/flutter_assets/isolate_snapshot_data": {
     "darwin-x86_64": "a4e40559ee37cf19762061d1cb75dc68e31a5f52912e832cfe570e9f51947948",
     "linux-x86_64": "fc3b8016e0b86a91346db4f54f01cda009cfe0e9e495509d64cba0ee3847c7a6"

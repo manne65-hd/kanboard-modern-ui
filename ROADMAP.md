@@ -26,7 +26,8 @@ The main priority is a usable mobile board with reliable, precise drag-and-drop 
 - ✅ Prepare the repository and MIT license, development and AI-assistance instructions, and GDW workflow configuration.
 - ✅ Bootstrap the Android project with the permanent app identity, a Material 3 shell, a separate entry point and root widget, and a versioned dependency lockfile.
 - ⏳ Separate models, services, controllers, screens and widgets as features require them.
-- ⏳ Establish English/German localization, global device-language override, Light/Dark themes and global theme override.
+- ✅ Support English and German. Remember whether to follow the device language or use an app-wide language selection.
+- ⏳ Support light and dark themes. Remember whether to follow the system theme or use an app-wide theme selection.
 - ✅ Persist versioned global language and theme preferences with safe defaults. Verify independent changes and recovery across Android process restarts on the Redmi A5.
 - ⏳ Keep future connection-specific configuration separate from global preferences and add platform adapters only where needed.
 - ✅ Bundle third-party credits and the Unicode/ICU and libjpeg-turbo license texts. Review the bootstrap dependencies and build tools.

@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "languageName": "English",
+  "@languageName": {"description": "Native name of this translation, with region if needed."},
+  "flag": "🇬🇧",
+  "language": "Language",
+  "systemDefault": "System default",
+  "cancel": "Cancel",
+  "welcome": "Your Kanboard on the go",
+  "intro": "Kanboard Modern-UI is an independent mobile app for Kanboard, the open-source project management tool by Frédéric Guillot.",
+  "preview": "This early preview lets you try the language settings. Connecting to your own Kanboard server will be available later.",
+  "milestone": "M0 · Foundations",
+  "progress": "The app remembers your language. Theme selection and license information are next.",
+  "readme": "Read the project overview",
+  "roadmap": "View the roadmap",
+  "readError": "Settings could not be loaded. System defaults are in use.",
+  "schemaError": "A newer app version saved these settings. Update the app to change them.",
+  "writeError": "Could not save your language. Your previous choice still applies.",
+  "retry": "Retry",
+  "linkError": "Could not open this link in a browser."
+}

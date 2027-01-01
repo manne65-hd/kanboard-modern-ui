@@ -39,6 +39,12 @@ flutter devices
 flutter run
 ```
 
+### Translating the app
+
+Edit the English template in `lib/l10n/app_en.arb` and update each translation in the same change. Use the language's own name for `languageName` and qualify regional variants where necessary. Keep the flag separate from the label.
+
+Run `flutter gen-l10n` after editing the resources. Flutter generates Dart accessors from the supplied translations in `lib/l10n/generated/`. Do not edit or commit that directory. The localization test checks message keys and nonempty values. Check both the system setting and manual selection on a device.
+
 ### Local quality checks
 
 Run the following command from the repository root with Bash, awk, Python 3.9+ and the Flutter SDK on your PATH. Configure the Android SDK and a compatible JDK (set JAVA_HOME if necessary). No connected device is needed.
