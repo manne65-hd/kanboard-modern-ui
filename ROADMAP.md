@@ -22,40 +22,40 @@ The main priority is a usable mobile board with reliable, precise drag-and-drop 
 - ✅ Initial strategy cross-audit and first consolidation of documents 00–04.
 - ✅ Prepare the initial privacy policy draft ([PRIVACY.md](PRIVACY.md)) based on the consolidated privacy strategy.
 - ⏳ Prepare GitHub issue templates for bug reports and feature requests, including privacy-safe diagnostic reporting guidelines.
-- ⏳ Resolve remaining strategy decisions, including card density and editing presentation when practical; they must not unnecessarily block the initial scaffold.
 - ✅ Prepare the repository and MIT license, development and AI-assistance instructions, and GDW workflow configuration.
 - ✅ Bootstrap the Android project with the permanent app identity, a Material 3 shell, a separate entry point and root widget, and a versioned dependency lockfile.
 - ✅ Separate models, services, controllers, screens and widgets as features require them.
 - ✅ Support English and German. Remember whether to follow the device language or use an app-wide language selection.
 - ✅ Support light and dark themes. Remember whether to follow the system theme or use an app-wide theme selection.
 - ✅ Persist versioned global language and theme preferences with safe defaults. Verify independent changes and recovery across Android process restarts on the Redmi A5.
-- ⏳ Keep future connection-specific configuration separate from global preferences and add platform adapters only where needed.
 - ✅ Bundle third-party credits and the Unicode/ICU and libjpeg-turbo license texts. Review the bootstrap dependencies and build tools.
 - ✅ Prepare the basic localized About/licenses experience with prominent Kanboard attribution.
 - ✅ Add implementation tests for the application shell, orientation changes and bundled notices.
 - ✅ Document the separate [Test Lab workflow](SPECIFICATION-TESTING-WORKFLOW.md) and [contract format](templates/FEATURE-CONTRACT.md).
 - ✅ Rehearse independent test review, transfer and RED–GREEN–REFACTOR using a disposable example.
 - ✅ Complete the first product Test Lab cycle for [application settings](contracts/scaffold/CONTRACT-application-settings.md) with 66 independent tests passing locally.
-- ⏳ Review the temporary organizational isolation exception after the first uploadable Android build. Technical isolation remains unverified.
 - ✅ Adopt English Dart documentation for public contracts, check documentation presence and style with `slash_for_doc_comments` and `public_member_api_docs`, verify the rules in CI and generate the API reference with `dart doc .`.
 - ✅ Run formatting, analysis, tests, documentation generation and dependency-license checks locally and on pull requests targeting `main`.
-- ⏳ Prepare secure configuration and release signing without committing secrets.
+- ⏳ Configure release signing with a dedicated upload key, keep secrets out of Git and verify the signed Android App Bundle (AAB).
 - ✅ Install and verify the provisional adaptive launcher icon on the Redmi A5.
-- ⏳ Refine icon contrast, verify additional launcher masks, prepare appropriate store assets, and obtain or verify approval for third-party branding before use.
 - ✅ Validate the Android scaffold on a physical Redmi A5 running Android 15.
-- ⏳ Optionally test Internal App Sharing once recipients can access the notices and the candidate passes all applicable gates.
+- ⏳ After all applicable checks pass, roll out the signed AAB (planned version `0.0.1+1`) via Google Play Internal Testing. Install it through Google Play on the Redmi A5 and verify startup, settings and offline license access.
+  - Invite the maintainer’s separate personal Google account. On the Redmi Note 15 Pro 5G, use that account to opt in, install the app through Google Play and repeat the checks without USB debugging.
 
-**Acceptance:** A reproducibly buildable, runnable Android foundation with appropriate quality gates and architecture suitable for subsequent features. The framework should be extension-ready without premature implementation of a full hook system.
+**Acceptance:** A reproducibly buildable, runnable Android foundation with appropriate quality gates and architecture suitable for subsequent features. The framework should be extension-ready without premature implementation of a full hook system. M0 requires a successful installation and smoke test through Google Play Internal Testing.
 
 ## 🚀 M1 — Connected Read-only Board
 
+- ⏳ At the start of M1, review the temporary Test Lab isolation exception after the first uploadable Android build and before the next feature contract (Strategy 00 §7.4). Technical isolation remains unverified.
 - ⏳ Establish the reproducible Docker-based Kanboard integration test environment and two-stage database seeding.
 - ⏳ Implement the shared HTTPS-only JSON-RPC transport, locally scoped request IDs, response validation, tolerant normalization, timeouts and typed error classification.
 - ⏳ Implement sanitized local diagnostic log persistence, rotation, retention and cleanup.
+- ⏳ Keep connection-specific configuration separate from global preferences and add platform adapters only where needed.
 - ⏳ Implement connection creation, user API token or supported password authentication, secure credential storage, identity and role verification, administrator exclusion, and understandable authentication recovery.
 - ⏳ Support multiple connections, including multiple user accounts on the same server, with isolated state and one foreground active connection.
 - ⏳ Fetch accessible projects using the verified API contracts; provide connection/project navigation and private-project indication where supported.
 - ⏳ Load real board data, columns, tasks and swimlanes; support one selected swimlane at a time.
+- ⏳ Review a working Kanboard instance and define the initial card layout, visible fields, information density and text truncation (Strategy 03 §5).
 - ⏳ Implement the focused portrait layout (nominal 11% / 78% / 11% for intermediate columns), linear navigation and a column position indicator.
 - ⏳ Support landscape and adaptive layouts on wider displays, preserving focus during rotation.
 - ⏳ Provide the full-card color mode by default and the optional accent mode per connection, using verified upstream Kanboard color identifiers and palette.
@@ -81,6 +81,7 @@ The main priority is a usable mobile board with reliable, precise drag-and-drop 
 - ⏳ Handle confirmed failures via local rollback/read-only recovery and uncertain outcomes without assuming success or failure.
 - ⏳ Validate behavior under concurrent changes, slow or unavailable servers, context switches, invalid targets, and different screen sizes.
 - ⏳ Evaluate haptic feedback and an accessible interaction alternative without compromising gesture stability.
+- ⏳ Refine icon contrast, verify additional launcher masks, prepare appropriate store assets, and obtain or verify approval for third-party branding before use.
 - ⏳ Finalize and publish the privacy policy before the applicable release, based on verified application behavior and data flows.
 - ⏳ Complete physical-device, automated and release acceptance; prepare the signed Android bundle and regular Internal Testing rollout.
 
@@ -88,7 +89,7 @@ The main priority is a usable mobile board with reliable, precise drag-and-drop 
 
 ## 📋 M3 — Task Management
 
-- ⏳ Finalize card content, potential density variants, and task detail/editing layout after reviewing a working Kanboard instance (strategy 03, section 5).
+- ⏳ Use the M1 card layout and experience with a working Kanboard instance to decide whether to offer additional density variants and finalize the task detail and editing layouts (Strategy 03 §5).
 - ⏳ Implement task creation and editing using the agreed fields, including relevant assignee, category, tag, color, priority and due-date options.
 - ⏳ Fetch only needed project metadata, prefetch selectively, and refresh applicable editable options when opening the form.
 - ⏳ Implement field-specific updates, compare original/draft/current values, and handle actual same-field conflicts explicitly.
