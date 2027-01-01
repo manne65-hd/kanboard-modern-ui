@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest a mobile UX improvement or Kanboard feature integration
+description: Suggest an improvement to the app, a Kanboard integration or the development workflow
 title: "[Feature] "
 labels: ["enhancement"]
 body:
@@ -15,15 +15,15 @@ body:
     id: problem
     attributes:
       label: Problem or workflow
-      description: What mobile workflow or task is currently difficult or missing?
-      placeholder: When using Kanboard on a smartphone, ...
+      description: What workflow or task is currently difficult or missing?
+      placeholder: When I try to ...
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
       label: Proposed solution
-      description: Describe how this should work in the mobile interface.
+      description: Describe how the proposed change would work.
     validations:
       required: true
   - type: textarea
@@ -44,6 +44,7 @@ body:
         - Localization & Accessibility
         - Performance & Reliability
         - Kanboard Plugins & Extensions
+        - Development Workflow & Tooling
         - Other
     validations:
       required: true
