@@ -63,3 +63,6 @@ key.properties
 *.keystore
 *.p12
 *.pfx
+
+# Generated from lib/l10n/app_*.arb by Flutter
+/lib/l10n/generated/
