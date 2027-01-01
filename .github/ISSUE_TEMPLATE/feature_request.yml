@@ -1,0 +1,56 @@
+name: Feature request
+description: Suggest a mobile UX improvement or Kanboard feature integration
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Use synthetic examples only. Check the title, text, screenshots and attachments for personal data, real server URLs, credentials, API tokens and board content. Never post raw logs or server responses.
+
+        [Report suspected security vulnerabilities privately](https://github.com/manne65-hd/kanboard-modern-ui/security/advisories/new).
+
+        Kanboard Modern-UI complements Kanboard as a mobile-first client without replacing or forking the server. Please check the [roadmap](https://github.com/manne65-hd/kanboard-modern-ui/blob/main/ROADMAP.md) first to see if your idea is already planned.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or workflow
+      description: What mobile workflow or task is currently difficult or missing?
+      placeholder: When using Kanboard on a smartphone, ...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how this should work in the mobile interface.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds (optional)
+      description: How do you handle this today? What makes that difficult?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Board & Drag-and-Drop
+        - Task Viewing & Editing
+        - Projects & Swimlanes
+        - Connections & Authentication
+        - Appearance & Themes
+        - Localization & Accessibility
+        - Performance & Reliability
+        - Kanboard Plugins & Extensions
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: alignment_checklist
+    attributes:
+      label: Project alignment
+      options:
+        - label: I have checked the roadmap and searched [existing issues](https://github.com/manne65-hd/kanboard-modern-ui/issues) for similar requests.
+          required: true
