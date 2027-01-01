@@ -22,40 +22,40 @@ Oberste Priorität hat ein gut bedienbares mobiles Board mit zuverlässigem, pr�
 - ✅ Strategie erstmals gegenprüfen und die Dokumente 00–04 aufeinander abstimmen.
 - ✅ Auf Basis der abgestimmten Datenschutzstrategie einen ersten Entwurf der [Datenschutzerklärung](PRIVACY.de.md) erstellen.
 - ⏳ GitHub-Issue-Vorlagen für Fehlermeldungen und Funktionswünsche erstellen und darin erklären, wie sich Diagnosedaten datenschutzgerecht übermitteln lassen.
-- ⏳ Noch offene Strategiefragen zum passenden Zeitpunkt klären, etwa die Informationsdichte der Karten und die Darstellung beim Bearbeiten. Sie sollen den Aufbau des Grundgerüsts nicht unnötig verzögern.
 - ✅ Repository, MIT-Lizenz, Anleitungen für die Entwicklung und KI-Unterstützung sowie die GDW-Konfiguration vorbereiten.
 - ✅ Android-Projekt mit endgültiger App-Identität, einer Material-3-Oberfläche, getrenntem Einstiegspunkt und Root-Widget sowie einer versionierten Lockdatei für Abhängigkeiten einrichten.
 - ✅ Modelle, Dienste, Controller, Bildschirmansichten und Widgets entsprechend den Anforderungen der einzelnen Funktionen voneinander trennen.
 - ✅ Deutsch und Englisch unterstützen. Dauerhaft speichern, ob die App der Systemsprache folgt oder eine appweit gewählte Sprache verwendet.
 - ✅ Helle und dunkle Themes unterstützen. Dauerhaft speichern, ob die App dem System-Theme folgt oder ein appweit gewähltes Theme verwendet.
 - ✅ Appweite Sprach- und Theme-Einstellungen mit Schemaversion und sicheren Standardwerten dauerhaft speichern. Auf dem Redmi A5 prüfen, dass sich beide unabhängig ändern lassen und nach Neustarts des Android-Prozesses wiederhergestellt werden.
-- ⏳ Künftige verbindungsspezifische Konfigurationen von den globalen Einstellungen trennen und plattformspezifische Adapter nur bei Bedarf hinzufügen.
 - ✅ Hinweise zu Drittanbietern und die Lizenztexte für Unicode/ICU und libjpeg-turbo mitliefern. Die anfänglichen Abhängigkeiten und Build-Werkzeuge prüfen.
 - ✅ Eine lokalisierte Ansicht für App-Informationen und Lizenzen mit gut sichtbarem Hinweis auf Kanboard vorbereiten.
 - ✅ Implementation-Tests für die Grundoberfläche, den Wechsel der Bildschirmausrichtung und die mitgelieferten Lizenzhinweise ergänzen.
 - ✅ Den [Arbeitsablauf mit dem separaten Test Lab](SPECIFICATION-TESTING-WORKFLOW.md) und das [Contract-Format](templates/FEATURE-CONTRACT.md) dokumentieren.
 - ✅ Prüfung und Übernahme unabhängig erstellter Tests sowie den Ablauf RED–GREEN–REFACTOR an einem temporären Beispiel erproben.
 - ✅ Den ersten Test-Lab-Durchlauf für eine Produktfunktion abschließen. Für die [App-Einstellungen](contracts/scaffold/CONTRACT-application-settings.md) bestehen alle 66 unabhängigen Tests lokal.
-- ⏳ Nach dem ersten hochladbaren Android-Build die vorübergehende Ausnahme prüfen, die eine organisatorische Trennung der Arbeitsumgebungen erlaubt. Die technische Isolation ist weiterhin unbestätigt.
 - ✅ Öffentliche Schnittstellen in Dart auf Englisch dokumentieren. Mit `slash_for_doc_comments` und `public_member_api_docs` Vorhandensein und Stil der Dokumentation prüfen, die Regeln in der CI verifizieren und die API-Referenz mit `dart doc .` erzeugen.
 - ✅ Formatierung, Analyse, Tests, Dokumentationserzeugung und Lizenzprüfung der Abhängigkeiten lokal und bei Pull Requests gegen `main` ausführen.
-- ⏳ Sichere Konfiguration und Signierung der Veröffentlichung vorbereiten, ohne Geheimnisse ins Repository einzuchecken.
+- ⏳ Die Release-Signierung mit einem eigenen Upload-Schlüssel einrichten, Geheimnisse aus Git heraushalten und das signierte Android App Bundle (AAB) prüfen.
 - ✅ Das vorläufige adaptive App-Symbol auf dem Redmi A5 installieren und prüfen.
-- ⏳ Den Kontrast des Symbols verbessern, weitere Masken für das App-Symbol testen und passende Grafiken für den Store vorbereiten. Vor der Verwendung fremder Marken die Genehmigung einholen oder prüfen.
 - ✅ Das Android-Grundgerüst auf einem physischen Redmi A5 mit Android 15 prüfen.
-- ⏳ Optional Google Play Internal App Sharing testen, sobald die Empfänger auf die Lizenzhinweise zugreifen können und der vorgesehene Build alle einschlägigen Prüfungen bestanden hat.
+- ⏳ Nach bestandenen Prüfungen das signierte AAB (geplant ist `0.0.1+1`) über Google Play Internal Testing verteilen. Auf dem Redmi A5 über Google Play installieren und den App-Start, die Einstellungen und den Offline-Zugriff auf die Lizenzen prüfen.
+  - Zusätzlich das private Google-Konto des Maintainers einladen. Auf dem Redmi Note 15 Pro 5G mit diesem Konto die Einladung annehmen, die App über Google Play installieren und die Prüfungen ohne USB-Debugging wiederholen.
 
-**Abnahmeziel** ist ein reproduzierbar erstellbares, lauffähiges Android-Grundgerüst mit geeigneten Qualitätsprüfungen und einer Architektur, auf der weitere Funktionen aufbauen können. Die Architektur soll Erweiterungen ermöglichen, ohne dafür vorzeitig ein vollständiges Hook-System einzuführen.
+**Abnahmeziel** ist ein reproduzierbar erstellbares, lauffähiges Android-Grundgerüst mit geeigneten Qualitätsprüfungen und einer Architektur, auf der weitere Funktionen aufbauen können. Die Architektur soll Erweiterungen ermöglichen, ohne dafür vorzeitig ein vollständiges Hook-System einzuführen. Voraussetzung für den Abschluss von M0 sind die erfolgreiche Installation über Google Play Internal Testing und ein bestandener Funktionstest auf dem Gerät.
 
 ## 🚀 M1 — Board mit Serveranbindung und Lesezugriff
 
+- ⏳ Zu Beginn von M1 nach dem ersten hochladbaren Android-Build und vor dem nächsten Feature Contract die vorübergehende Ausnahme zur organisatorischen Trennung des Test Labs prüfen (Strategie 00, Abschnitt 7.4). Die technische Isolation ist weiterhin unbestätigt.
 - ⏳ Eine reproduzierbare, Docker-basierte Kanboard-Umgebung für Integrationstests einrichten und die Datenbank in zwei Schritten mit Testdaten befüllen.
 - ⏳ Eine gemeinsame JSON-RPC-Kommunikation ausschließlich über HTTPS umsetzen. Dazu gehören lokal gültige Anfrage-IDs, Antwortprüfung, tolerante Normalisierung, Zeitlimits und typisierte Fehlerkategorien.
 - ⏳ Diagnoseprotokolle vor dem lokalen Speichern um sensible Daten bereinigen und Rotation, Aufbewahrung und Löschung regeln.
+- ⏳ Verbindungsspezifische Konfigurationen von den globalen Einstellungen trennen und plattformspezifische Adapter nur bei Bedarf hinzufügen.
 - ⏳ Verbindungen einrichten und die Anmeldung per persönlichem API-Token oder, sofern unterstützt, per Passwort ermöglichen. Zugangsdaten sicher speichern, Identität und Rolle prüfen, Systemadministratoren ausschließen und bei Anmeldefehlern verständliche Hilfestellung geben.
 - ⏳ Mehrere Verbindungen mit getrenntem Zustand unterstützen, auch für verschiedene Konten auf demselben Server. Im Vordergrund ist jeweils eine Verbindung aktiv.
 - ⏳ Zugängliche Projekte gemäß den geprüften API-Verträgen abrufen. Navigation zwischen Verbindungen und Projekten ermöglichen und private Projekte kennzeichnen, soweit unterstützt.
 - ⏳ Echte Boarddaten mit Spalten, Aufgaben und Swimlanes laden. Jeweils eine ausgewählte Swimlane anzeigen.
+- ⏳ Anhand einer laufenden Kanboard-Instanz die erste Kartendarstellung mit sichtbaren Feldern, Informationsdichte und Regeln zur Textkürzung festlegen (Strategie 03, Abschnitt 5).
 - ⏳ Im Hochformat eine Spalte in den Fokus rücken. Bei mittleren Spalten sind 11 % / 78 % / 11 % für die linke Vorschau, die aktive Spalte und die rechte Vorschau vorgesehen. Lineare Navigation und eine Positionsanzeige für die Spalte ergänzen.
 - ⏳ Das Querformat und anpassungsfähige Layouts für breitere Displays unterstützen. Beim Drehen soll die aktive Spalte im Fokus bleiben.
 - ⏳ Standardmäßig die gesamte Karte einfärben und pro Verbindung alternativ Farbakzente anbieten. Dafür die geprüften Farbkennungen und die Farbpalette von Kanboard verwenden.
@@ -81,6 +81,7 @@ Oberste Priorität hat ein gut bedienbares mobiles Board mit zuverlässigem, pr�
 - ⏳ Bei bestätigten Fehlern die lokale Änderung zurücknehmen oder zur Wiederherstellung in den Lesemodus wechseln. Bei unklarem Ausgang weder Erfolg noch Fehlschlag voraussetzen.
 - ⏳ Das Verhalten bei gleichzeitigen Änderungen, langsamen oder unerreichbaren Servern, Kontextwechseln, ungültigen Zielen und unterschiedlichen Bildschirmgrößen prüfen.
 - ⏳ Haptische Rückmeldungen und eine barrierefreie Bedienalternative prüfen, ohne die Zuverlässigkeit der Gestensteuerung zu beeinträchtigen.
+- ⏳ Den Kontrast des Symbols verbessern, weitere Masken für das App-Symbol testen und passende Grafiken für den Store vorbereiten. Vor der Verwendung fremder Marken die Genehmigung einholen oder prüfen.
 - ⏳ Die Datenschutzerklärung anhand des geprüften App-Verhaltens und der tatsächlichen Datenflüsse fertigstellen und vor der betreffenden Veröffentlichung publizieren.
 - ⏳ Tests auf physischen Geräten, automatisierte Prüfungen und die Release-Abnahme abschließen. Das signierte Android App Bundle und die reguläre Verteilung über Internal Testing vorbereiten.
 
@@ -88,7 +89,7 @@ Oberste Priorität hat ein gut bedienbares mobiles Board mit zuverlässigem, pr�
 
 ## 📋 M3 — Aufgabenverwaltung
 
-- ⏳ Anhand einer laufenden Kanboard-Instanz festlegen, welche Inhalte Karten zeigen, welche Varianten der Informationsdichte sinnvoll sind und wie die Detail- und Bearbeitungsansichten aussehen sollen (Strategie 03, Abschnitt 5).
+- ⏳ Auf Basis der Kartendarstellung aus M1 und der Erfahrungen mit einer laufenden Kanboard-Instanz über weitere Varianten der Informationsdichte entscheiden und die Detail- und Bearbeitungsansichten für Aufgaben festlegen (Strategie 03, Abschnitt 5).
 - ⏳ Das Erstellen und Bearbeiten von Aufgaben mit den vereinbarten Feldern ermöglichen. Dazu gehören die jeweils verfügbaren Optionen für Zuständigkeit, Kategorie, Tags, Farbe, Priorität und Fälligkeit.
 - ⏳ Nur benötigte Projektmetadaten abrufen, ausgewählte Daten vorab laden und beim Öffnen des Formulars die verfügbaren Auswahlmöglichkeiten aktualisieren.
 - ⏳ Änderungen feldweise übertragen und dabei Original, Entwurf und aktuellen Serverstand vergleichen. Tatsächliche Konflikte im selben Feld ausdrücklich behandeln.

@@ -6,9 +6,9 @@ Kanboard Modern-UI is an independent, free, open-source mobile client for Kanboa
 
 ### 1.1 Early distribution and device testing
 
-Use **Internal App Sharing (IAS)** for an early runnable Android scaffold once the applicable quality gates are satisfied. This permits testing the distribution workflow independently of the first functional milestone.
+M0 requires a technical rollout through **Google Play Internal Testing**. Verify the signed Android App Bundle (AAB), distribute it to both tester accounts and complete the two-device checks in §4.5. This validates signing and delivery before the board is available. Continue local device testing throughout development.
 
-Internal App Sharing is distinct from the Internal Testing release track. It does not require the project's final upload key or a public store launch. The scaffold may be shared before all M0 tasks are complete; a demo server and the interactive board are not prerequisites. Continue local testing on a physical device alongside this workflow.
+Internal App Sharing (IAS) cannot satisfy M0 acceptance. The early IAS exceptions in Strategy 00 do not apply to Internal Testing. Neither a demo server nor an interactive board is required for the technical rollout.
 
 ### 1.2 First regular release
 
@@ -36,16 +36,16 @@ Set the permanent application ID in `android/app/build.gradle.kts` before the fi
 
 Use Flutter's `version: name+build` convention in `pubspec.yaml`.
 
-- Initial scaffold: `0.0.1+1`.
-- `0.0.x`: early development builds.
+- Planned M0 technical Internal Testing build: `0.0.1+1`.
+- `0.0.x`: early development builds, including optional M1 test builds.
 - `0.1.0`: first regular interactive board release (M2).
 - `0.x.0`: subsequent functional milestones; `0.x.y`: fixes within a milestone.
 - `1.0.0`: first stable release, when readiness is established.
-- Increase the Android build number (`versionCode`) for each new regular Play release upload; it need not increase for every Git commit. IAS may reuse build numbers where permitted.
+- Increase the Android build number (`versionCode`) for each subsequent Play track upload, including development builds. Individual Git commits do not require a new build number.
 
 ### 2.3 Signing and key management
 
-Use Google Play App Signing with a dedicated upload key for this application. Generate and configure the upload key early, but do not delay the first IAS upload for it.
+Use Google Play App Signing with a dedicated upload key for this application. Configure the upload key before building the M0 distribution candidate.
 
 Example location: `~/keystores/kanboard-modern-ui-upload.jks` (outside the repository).
 
@@ -53,7 +53,7 @@ Example location: `~/keystores/kanboard-modern-ui-upload.jks` (outside the repos
 - [ ] Configure Gradle release signing through local `android/key.properties` or equivalent secure configuration.
 - [ ] Exclude `key.properties`, keystores (`*.jks`, `*.keystore`) and credentials from Git.
 - [ ] Back up the key and passwords securely using encrypted storage.
-- [ ] Verify the signed release build before regular distribution.
+- [ ] Verify the AAB signature and confirm that the signer matches the dedicated upload certificate before each upload.
 
 The exact setup commands belong to the implementation/setup workflow, not this strategic checklist. Never commit signing secrets.
 
@@ -61,7 +61,7 @@ The exact setup commands belong to the implementation/setup workflow, not this s
 
 ### 3.1 Mandatory gates
 
-| Gate | Initial IAS scaffold | Regular release |
+| Gate | M0 technical upload | Regular release |
 | --- | --- | --- |
 | Successful Android build | Required | Required |
 | App starts on physical device | Required | Required |
@@ -69,8 +69,8 @@ The exact setup commands belong to the implementation/setup workflow, not this s
 | All existing automated tests pass | Required | Required |
 | Dependency license compliance, including transitive dependencies | Required | Required |
 | No known critical defects | Required | Required |
-| Full manual acceptance of the milestone | Not required | Required |
-| Dedicated upload-key release signing | Not required | Required |
+| Full manual acceptance of the milestone | After the Play device check | Required |
+| Dedicated upload-key release signing | Required | Required |
 
 Use the Xiaomi Redmi A5 as the initial physical Android test device. Regular release acceptance must include supported languages, themes, orientations and relevant security and regression scenarios. Include license notices in the app (e.g. Flutter's `showLicensePage`). Follow [Strategy 00 §6.3](00-architecture-and-code-conventions.md#63-automated-license-verification-workflow) for the three license checks and verify the actual distribution candidate.
 
@@ -80,11 +80,11 @@ Typical local verification commands:
 flutter pub get
 flutter analyze
 flutter test
-# For a regular signed release, after configuring signing:
+# After configuring release signing:
 flutter build appbundle --release
 ```
 
-Expected regular release artifact: `build/app/outputs/bundle/release/app-release.aab`.
+Expected signed bundle: `build/app/outputs/bundle/release/app-release.aab`.
 
 ### 3.2 Testing strategy
 
@@ -108,11 +108,11 @@ For M2, explicitly test bidirectional exact-position drag-and-drop across multip
 
 ### 3.4 Continuous integration
 
-Introduce GitHub Actions during M0 as early as practical, without making completed CI automation a prerequisite for early Internal App Sharing. Initial CI should set up Flutter, resolve dependencies, check formatting, run analysis and both test groups, and check dependency licenses once the tooling is validated. Add Android build verification as the workflow matures. Play uploads remain manual initially.
+Use GitHub Actions during M0 to set up Flutter, resolve dependencies, check formatting, run analysis and both test groups, and check dependency licenses. Add Android build verification as the workflow matures. Play uploads remain manual initially.
 
 ## 4. Google Play Console Pre-Flight Checklist
 
-The following requirements apply at the appropriate distribution stage. Do not treat all public-production declarations as prerequisites for the initial IAS upload. Verify current Play Console requirements for the account and track before submission.
+The following requirements apply at the appropriate distribution stage. Do not treat all public-production declarations as prerequisites for the M0 technical rollout. Verify current Play Console requirements for the account and track before submission.
 
 ### 4.1 Developer account & store listing
 
@@ -181,7 +181,7 @@ Provide a separate, optional Kanboard demo installation on the developer's web h
 - Warn users that the demo is public, changes are temporary, and personal/confidential data must not be entered.
 - Display a countdown to the next reset in the Kanboard header using a dedicated server plugin.
 
-The final domain, reset interval, hosting isolation, mail setup and reset implementation remain open. Document the setup separately in `SETUP-KANBOARD-DEMO.md` *(planned)*. The demo is not a prerequisite for early Internal App Sharing or the first interactive board release.
+The final domain, reset interval, hosting isolation, mail setup and reset implementation remain open. Document the setup separately in `SETUP-KANBOARD-DEMO.md` *(planned)*. The demo is not a prerequisite for the M0 technical rollout or the first interactive board release.
 
 #### Built-in demo entry point
 
@@ -200,24 +200,28 @@ This is the first reference implementation of the general client extension archi
 - Verify target-audience declarations and applicable youth policies so that the intended audience is represented accurately and adolescent use is not unintentionally excluded.
 - No ads, in-app purchases, paid premium features, subscriptions or monetization of user data. The app remains free.
 
-### 4.5 Regular Internal Testing rollout
+### 4.5 Internal Testing rollout
 
-- [ ] Complete the applicable Play Console declarations and release acceptance checklist.
-- [ ] Build the signed AAB and verify version name/build number.
+Apply these steps to both the M0 technical rollout and regular releases. For M0, complete the pre-upload checks in §3.1 first and finalize milestone acceptance after the device check.
+
+- [ ] Complete the applicable Play Console declarations and pre-upload acceptance checks.
+- [ ] Build the signed AAB and verify the signing certificate (§2.3), version name and build number.
 - [ ] Create an Internal Testing release, upload the AAB and provide accurate release notes describing implemented functionality only.
 - [ ] Roll out to Internal Testing, configure the tester list (including the developer's account), accept the opt-in link and verify installation and behavior on the Xiaomi Redmi A5 through Google Play.
+- [ ] For M0, also invite the maintainer’s separate personal Google account. On the Redmi Note 15 Pro 5G, use that account to opt in and install the app from Google Play without USB debugging.
+- [ ] On both M0 devices, launch the Play-installed app, change language and theme, verify persistence after restart and check that license notices are accessible offline.
 - [ ] Verify rollout status and record the release outcome.
 
 ## 5. Implementation & Release Milestones
 
-Milestones describe functional outcomes, not a complete feature-branch plan or guaranteed calendar schedule. An early IAS scaffold can precede completion of M0. Milestone acceptance and quality gates take precedence over calendar targets.
+Milestones describe functional outcomes, not a complete feature-branch plan or guaranteed calendar schedule. Milestone acceptance and quality gates take precedence over calendar targets.
 
 | Milestone | Scope and acceptance objective |
 | --- | --- |
-| **M0 – Project Foundation** | Flutter scaffold, repository and architecture structure, EN/DE localization, Light/Dark themes, global settings and independent configuration schema version, accessibility foundations, initial tests, GitHub Actions and signing preparation. Extension-ready architecture. **Early IAS upload may precede completion of M0 once the runnable scaffold passes its applicable gates.** |
-| **M1 – Connected Read-only Board** | Secure connection management (including multiple accounts on one server), verified User API login without administrator accounts, project selection, real swimlanes, columns and tasks, both semantic card color styles, foreground polling and manual refresh, connection health and portrait/landscape support. |
-| **M2 – Interactive Board** | Precise bidirectional continuous multi-column drag-and-drop with exact insertion position, horizontal single-step transitions, vertical auto-scroll, stable gesture state, task movement and persistence, optimistic UI, local state rollback, scoped concurrency, failure feedback and mandatory server reconciliation including automatic actions. **First regular Internal Testing release: v0.1.0.** |
-| **M3 – Task Management** | Create/edit tasks, user assignments, categories, tags and other relevant task properties; minimal updates, three-way field conflict detection, bounded RAM-only drafts and composite mutation partial-success handling. Exact card and form content pending document 03 section 5. |
+| **M0 – Project Foundation** | Flutter scaffold, repository and architecture structure, EN/DE localization, Light/Dark themes, global settings and independent configuration schema version, accessibility foundations, initial tests, GitHub Actions and release signing. Extension-ready architecture. **Complete the technical Internal Testing rollout and verification on both Redmi devices (§4.5).** |
+| **M1 – Connected Read-only Board** | Review the Test Lab isolation exception first (Strategy 00 §7.4). Secure connection management with separate global and per-connection settings (including multiple accounts on one server), verified User API login without administrator accounts, project selection, real swimlanes, columns and tasks, initial card layout with defined fields, density and text truncation, both semantic card color styles, foreground polling and manual refresh, connection health and portrait/landscape support. |
+| **M2 – Interactive Board** | Precise bidirectional continuous multi-column drag-and-drop with exact insertion position, horizontal single-step transitions, vertical auto-scroll, stable gesture state, task movement and persistence, optimistic UI, local state rollback, scoped concurrency, failure feedback and mandatory server reconciliation including automatic actions. Refine icon contrast, test launcher masks and prepare store graphics. **First regular Internal Testing release: v0.1.0.** |
+| **M3 – Task Management** | Create/edit tasks, user assignments, categories, tags and other relevant task properties; minimal updates, three-way field conflict detection, bounded RAM-only drafts and composite mutation partial-success handling. Decide on optional card density variants and finalize detail and editing layouts (Strategy 03 §5). |
 | **M4 – Extensibility & Demo Environment** | Typed hook registry and concrete reference extension points, public demo instance, built-in demo entry, server-side reset countdown plugin and corresponding client extension. Demo infrastructure may be prepared independently earlier. |
 | **M5 – Continuous Improvement** | Further Kanboard functionality, additional client extensions (e.g. SortBoardByDates, DelegateTask, Group Assign), community contributions and preparation for a stable public release; later features as approved in the Roadmap. |
 
