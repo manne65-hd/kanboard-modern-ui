@@ -25,9 +25,9 @@ Oberste Priorität hat ein gut bedienbares mobiles Board mit zuverlässigem, pr�
 - ⏳ Noch offene Strategiefragen zum passenden Zeitpunkt klären, etwa die Informationsdichte der Karten und die Darstellung beim Bearbeiten. Sie sollen den Aufbau des Grundgerüsts nicht unnötig verzögern.
 - ✅ Repository, MIT-Lizenz, Anleitungen für die Entwicklung und KI-Unterstützung sowie die GDW-Konfiguration vorbereiten.
 - ✅ Android-Projekt mit endgültiger App-Identität, einer Material-3-Oberfläche, getrenntem Einstiegspunkt und Root-Widget sowie einer versionierten Lockdatei für Abhängigkeiten einrichten.
-- ⏳ Modelle, Dienste, Controller, Bildschirmansichten und Widgets entsprechend den Anforderungen der einzelnen Funktionen voneinander trennen.
+- ✅ Modelle, Dienste, Controller, Bildschirmansichten und Widgets entsprechend den Anforderungen der einzelnen Funktionen voneinander trennen.
 - ✅ Deutsch und Englisch unterstützen. Dauerhaft speichern, ob die App der Systemsprache folgt oder eine appweit gewählte Sprache verwendet.
-- ⏳ Helle und dunkle Themes unterstützen. Dauerhaft speichern, ob die App dem System-Theme folgt oder ein appweit gewähltes Theme verwendet.
+- ✅ Helle und dunkle Themes unterstützen. Dauerhaft speichern, ob die App dem System-Theme folgt oder ein appweit gewähltes Theme verwendet.
 - ✅ Appweite Sprach- und Theme-Einstellungen mit Schemaversion und sicheren Standardwerten dauerhaft speichern. Auf dem Redmi A5 prüfen, dass sich beide unabhängig ändern lassen und nach Neustarts des Android-Prozesses wiederhergestellt werden.
 - ⏳ Künftige verbindungsspezifische Konfigurationen von den globalen Einstellungen trennen und plattformspezifische Adapter nur bei Bedarf hinzufügen.
 - ✅ Hinweise zu Drittanbietern und die Lizenztexte für Unicode/ICU und libjpeg-turbo mitliefern. Die anfänglichen Abhängigkeiten und Build-Werkzeuge prüfen.

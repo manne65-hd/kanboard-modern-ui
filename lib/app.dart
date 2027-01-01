@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'controllers/settings_controller.dart';
+import 'core/theme/app_theme.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'screens/home_screen.dart';
 import 'services/settings_storage_service.dart';
@@ -50,6 +51,13 @@ class _KanboardAppState extends State<KanboardApp> {
     });
   }
 
+  void _run(Future<void> Function() operation) {
+    if (_busy) return;
+    setState(() {
+      _pending = _apply(operation());
+    });
+  }
+
   @override
   void dispose() {
     // Let the controller finish notifying listeners before disposal.
@@ -65,27 +73,22 @@ class _KanboardAppState extends State<KanboardApp> {
       builder: (context, child) => MaterialApp(
         title: 'Kanboard Modern-UI',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(colorSchemeSeed: const Color(0xff245cc2)),
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: _controller.settings.themeMode,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: _controller.settings.localeOverride,
         home: HomeScreen(
-          selected: _controller.settings.localeOverride,
+          settings: _controller.settings,
           failure: _failure,
-          onRetry: () {
-            if (_busy) return;
-            setState(() {
-              _pending = _apply(_controller.load());
-            });
-          },
-          onSelect: _busy
+          onRetry: _busy ? null : () => _run(_controller.load),
+          onLanguage: _busy
               ? null
-              : (locale) {
-                  if (_busy) return;
-                  setState(() {
-                    _pending = _apply(_controller.setLocaleOverride(locale));
-                  });
-                },
+              : (locale) => _run(() => _controller.setLocaleOverride(locale)),
+          onTheme: _busy
+              ? null
+              : (mode) => _run(() => _controller.setThemeMode(mode)),
         ),
       ),
     );

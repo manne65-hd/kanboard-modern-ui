@@ -73,6 +73,140 @@ void main() {
     }
   }
 
+  Brightness brightness(WidgetTester tester) =>
+      Theme.of(tester.element(find.byType(Scaffold))).brightness;
+
+  Future<void> themePicker(
+    WidgetTester tester,
+    AppLocalizations strings,
+    String current,
+  ) async {
+    await tap(tester, '☰');
+    expect(find.text('🎨'), findsOneWidget);
+    await tap(tester, strings.theme);
+    final choices = tester.widgetList<ListTile>(find.byType(ListTile));
+    expect(choices.map((tile) => (tile.title as Text).data), [
+      strings.systemDefault,
+      strings.lightTheme,
+      strings.darkTheme,
+    ]);
+    expect(
+      (choices.singleWhere((tile) => tile.selected).title as Text).data,
+      current,
+    );
+    expect(find.text('✓'), findsOneWidget);
+  }
+
+  testWidgets(
+    'system brightness changes never overwrite the automatic choice',
+    (tester) async {
+      final device = tester.binding.platformDispatcher;
+      addTearDown(device.clearPlatformBrightnessTestValue);
+      device.platformBrightnessTestValue = Brightness.dark;
+      await start(tester);
+      expect(brightness(tester), Brightness.dark);
+      device.platformBrightnessTestValue = Brightness.light;
+      await tester.pumpAndSettle();
+      expect(brightness(tester), Brightness.light);
+      expect(store.record, isNull);
+      await themePicker(tester, english, english.systemDefault);
+      await tap(tester, english.cancel);
+      expect(store.record, isNull);
+    },
+  );
+
+  testWidgets(
+    'overrides survive restarts independently of language and device',
+    (tester) async {
+      final device = tester.binding.platformDispatcher;
+      addTearDown(device.clearPlatformBrightnessTestValue);
+      device.platformBrightnessTestValue = Brightness.light;
+      store.record = '{"schemaVersion":1,"language":"de","theme":"system"}';
+      await start(tester);
+      await themePicker(tester, german, 'Systemstandard');
+      await tap(tester, 'Dunkel');
+      expect(brightness(tester), Brightness.dark);
+      expect(jsonDecode(store.record!)['language'], 'de');
+      await tester.pumpWidget(const SizedBox());
+      await start(tester);
+      expect(brightness(tester), Brightness.dark);
+      await picker(tester, german);
+      await tap(tester, 'English');
+      expect(brightness(tester), Brightness.dark);
+      await themePicker(tester, english, 'Dark');
+      await tap(tester, 'Light');
+      device.platformBrightnessTestValue = Brightness.dark;
+      await tester.pumpAndSettle();
+      expect(brightness(tester), Brightness.light);
+      await tester.pumpWidget(const SizedBox());
+      await start(tester);
+      expect(brightness(tester), Brightness.light);
+      await themePicker(tester, english, 'Light');
+      await tap(tester, 'System default');
+      expect(brightness(tester), Brightness.dark);
+      expect(jsonDecode(store.record!)['theme'], 'system');
+      expect(jsonDecode(store.record!)['language'], 'en');
+    },
+  );
+
+  testWidgets(
+    'a failed theme write keeps the confirmed mode and allows retry',
+    (tester) async {
+      store.record = '{"schemaVersion":1,"theme":"dark"}';
+      store.failWrite = true;
+      await start(tester);
+      await themePicker(tester, english, 'Dark');
+      await tap(tester, 'Light');
+      expect(find.text(english.writeError), findsOneWidget);
+      expect(brightness(tester), Brightness.dark);
+      store.failWrite = false;
+      await themePicker(tester, english, 'Dark');
+      await tap(tester, 'Light');
+      expect(brightness(tester), Brightness.light);
+      expect(find.text(english.writeError), findsNothing);
+    },
+  );
+
+  testWidgets('large German text stays operable in portrait and landscape', (
+    tester,
+  ) async {
+    final device = tester.binding.platformDispatcher;
+    addTearDown(device.clearTextScaleFactorTestValue);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    device.textScaleFactorTestValue = 2;
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    await start(tester, [de]);
+    await themePicker(tester, german, 'Systemstandard');
+    await tap(tester, 'Dunkel');
+    await tester.binding.setSurfaceSize(const Size(800, 360));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(german.roadmap));
+    await tester.pumpAndSettle();
+    expect(find.text(german.roadmap).hitTestable(), findsOneWidget);
+    await themePicker(tester, german, 'Dunkel');
+    await tap(tester, 'Hell');
+    expect(brightness(tester), Brightness.light);
+  });
+
+  for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets(
+      'theme picker has accessible Android targets in ${mode.name} mode',
+      (tester) async {
+        store.record = '{"schemaVersion":1,"theme":"${mode.name}"}';
+        await start(tester);
+        await themePicker(
+          tester,
+          english,
+          mode == ThemeMode.dark ? 'Dark' : 'Light',
+        );
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await tap(tester, english.cancel);
+      },
+      semanticsEnabled: true,
+    );
+  }
+
   testWidgets('the entry point starts the application shell', (tester) async {
     app.main(storage: store);
     await tester.pumpAndSettle();
@@ -144,7 +278,9 @@ void main() {
     await tap(tester, english.retry);
     expect(find.text(english.schemaError), findsOneWidget);
     await tap(tester, '☰');
-    expect(tester.widget<ListTile>(find.byType(ListTile)).enabled, isFalse);
+    final controls = tester.widgetList<ListTile>(find.byType(ListTile));
+    expect(controls, hasLength(2));
+    expect(controls.every((tile) => !tile.enabled), isTrue);
   });
 
   testWidgets('failed writes retain the last confirmed language', (

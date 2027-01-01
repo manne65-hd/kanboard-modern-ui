@@ -2,31 +2,37 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controllers/settings_controller.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../models/app_settings.dart';
 import '../services/project_documents.dart';
 import '../widgets/language_menu.dart';
+import '../widgets/theme_menu.dart';
 
 /// Temporary introduction while the app foundations are under development.
 class HomeScreen extends StatelessWidget {
-  /// Displays the project overview and global language controls.
+  /// Displays the project overview and global settings.
   const HomeScreen({
     super.key,
-    required this.selected,
+    required this.settings,
     required this.failure,
     required this.onRetry,
-    required this.onSelect,
+    required this.onLanguage,
+    required this.onTheme,
   });
 
-  /// Saved language override.
-  final Locale? selected;
+  /// Confirmed global preferences.
+  final AppSettings settings;
 
   /// Most recent settings error, if any.
   final SettingsFailure? failure;
 
   /// Attempts to reload preferences.
-  final VoidCallback onRetry;
+  final VoidCallback? onRetry;
 
   /// Saves the selected language when editing is available.
-  final ValueChanged<Locale?>? onSelect;
+  final ValueChanged<Locale?>? onLanguage;
+
+  /// Saves the selected theme when editing is available.
+  final ValueChanged<ThemeMode>? onTheme;
 
   Future<void> _open(BuildContext context, ProjectDocument document) async {
     final opened = await document.open(Localizations.localeOf(context));
@@ -66,8 +72,12 @@ class HomeScreen extends StatelessWidget {
           child: ListView(
             children: [
               LanguageMenu(
-                selected: selected,
-                onSelect: locked ? null : onSelect,
+                selected: settings.localeOverride,
+                onSelect: locked ? null : onLanguage,
+              ),
+              ThemeMenu(
+                selected: settings.themeMode,
+                onSelect: locked ? null : onTheme,
               ),
             ],
           ),
@@ -106,7 +116,7 @@ class HomeScreen extends StatelessWidget {
                             ),
                             if (locked)
                               TextButton(
-                                onPressed: onSelect == null ? null : onRetry,
+                                onPressed: onRetry,
                                 child: Text(strings.retry),
                               ),
                           ],
